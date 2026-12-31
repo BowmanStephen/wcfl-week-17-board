@@ -3,6 +3,10 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { weeks } = require('../weeks/index.json');
 
+// Games whose Splash number Polymarket has no market at, by week: Ravens at Bengals, 11.5.
+/** @type {Record<string, string[]>} */
+const NO_MARKET = { 17: ['401873156'] };
+
 test('there is a week to open', () => assert.ok(weeks.length));
 
 for (const id of weeks) test(`week ${id} is complete`, () => {
@@ -26,6 +30,8 @@ for (const id of weeks) test(`week ${id} is complete`, () => {
     // The market at the contest number, or either side of it when the number is whole.
     const { w: winner, c } = w.markets[g.id];
     assert.ok(winner, name);
+    // Polymarket sometimes stops short of Splash's number. Then the board says so, but the price has to be missing too.
+    if (NO_MARKET[id]?.includes(g.id)) { assert.ok(!c.some(r => r[0] == g.cs) && !w.history[g.id].c.some(r => r[0] == g.cs), `${name} has a market at ${g.cs} after all`); continue }
     for (const n of g.cs % 1 ? [g.cs] : [g.cs - .5, g.cs + .5]) {
       assert.ok(c.some(r => r[0] == n), `${name} needs a market at ${n}`);
       assert.ok(w.history[g.id].c.some(r => r[0] == n), `${name} needs a price at ${n}`);
