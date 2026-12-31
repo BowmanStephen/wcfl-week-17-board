@@ -44,6 +44,11 @@ for (const id of weeks) test(`week ${id} is complete`, () => {
     const past = s[2] - s[1] + g.cs;
     assert.equal(p.p, past == 0 ? 'Push' : past > 0 ? g.h.ab : g.a.ab, `${p.w} on ${g.a.ab} at ${g.h.ab}`);
   }
+  // FPI's gap is measured from the contest number, so it has to move when the number does.
+  for (const g of w.games) {
+    const [fav, by, side, gap] = g.fpi, x = (fav == g.h.ab ? 1 : -1) * by + g.cs;
+    assert.ok(Math.abs(Math.abs(x) - gap) < .11 && (gap < .11 || side == (x > 0 ? g.h.ab : g.a.ab)), `FPI on ${g.a.ab} at ${g.h.ab} is ${x.toFixed(1)} from the number, and the file says ${side} ${gap}`);
+  }
   // A figure quoted in a note has to be the one the board shows beside it: tickets, how the books split, and the Splash number.
   let quoted = 0;
   const COUNT = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], number = t => COUNT.includes(t.toLowerCase()) ? COUNT.indexOf(t.toLowerCase()) : +t;
