@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "description": "Tests only. The board itself has no build step: npm start, then open http://localhost:8016.",
+  "scripts": {
+    "start": "python3 -m http.server 8016",
+    "test": "node tests/run.js",
+    "practice": "node tests/practice/run.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "playwright": "1.63.0",
+    "typescript": "^7.1.2"
+  }
+}

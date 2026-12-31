@@ -1,19 +1,714 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Early lines and take-or-pass numbers for bowls and NFL games, Dec 29 to Jan 4."><title>WCFL Week 17 early board</title><style>
-:root{color-scheme:light dark;--bg:#f6f6f3;--tx:#1b1d1a;--mu:#5d625a;--ln:#d9dcd4;--ac:#17633f;--soft:#e4efe7;--wn:#8a4b00}
-@media(prefers-color-scheme:dark){:root{--bg:#141614;--tx:#eceee9;--mu:#a5aba2;--ln:#343934;--ac:#7fd0a2;--soft:#20352a;--wn:#f0bd78}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:760px;margin:auto;padding:26px 18px 48px}h1{font-size:28px;line-height:1.15;margin:0 0 6px}h2{font-size:16px;margin:32px 0 2px}p{margin:0}.mu{color:var(--mu)}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0}button{font:inherit;color:inherit;min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:8px;background:none;cursor:pointer}button[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-article{padding:14px 0;border-bottom:1px solid var(--ln)}.r{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}h3{font-size:18px;line-height:1.3;margin:0}.buy{margin-top:6px}.buy b{color:var(--ac)}.nt{margin-top:4px;color:var(--mu);font-size:15px;max-width:66ch}label{font-size:14px;color:var(--mu);text-align:right;flex:none}input{display:block;margin:2px 0 0 auto;width:88px;min-height:44px;font:inherit;text-align:center;color:var(--tx);background:none;border:1px solid var(--ln);border-radius:8px}.v{margin-top:6px;font-weight:600}.v.t{color:var(--ac)}.mv{font-size:14px;color:var(--wn)}
-</style></head><body><main><h1>WCFL Week 17 early board</h1><p class="mu">Games from Dec 29 to Jan 4, with market lines from Thursday evening. Each side shows the number where it becomes worth taking. When Splash posts its lines, type in the home team's spread to check it.</p><nav id="n"></nav><div id="l"></div><p class="mu" style="margin-top:26px;font-size:14px">Worth taking means about a 52.5% chance to cover at even money, based on sportsbook odds with the books' cut removed. These lines are from Thursday, Dec 24 and don't update. NFL numbers will change after this weekend's games. What you type is saved only in your browser.</p></main><script>
-const pi={state:(()=>{const K='wcfl-week-17';let v={},f=()=>{};try{v=JSON.parse(localStorage.getItem(K))||{}}catch{}return{watch(g){f=g;g(v)},change(g){g(v);try{localStorage.setItem(K,JSON.stringify(v))}catch{}f(v)}}})()};
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WCFL: contest lines against the market and Polymarket, model projections, injuries, weather and a ten-unit card."><title>WCFL board</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website"><meta property="og:title" content="WCFL Week 17 board"><meta property="og:description" content="Contest spreads against the sportsbooks, the exchanges and the models."><meta property="og:url" content="https://bowmanstephen.github.io/wcfl-week-17-board/"><meta property="og:image" content="https://bowmanstephen.github.io/wcfl-week-17-board/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WCFL Week 16 board, above ten units drawn as tiles"><meta name="twitter:card" content="summary_large_image">
+<style>
+/* Type: Mona Sans, SIL Open Font License 1.1, see fonts/OFL.txt */
+@font-face{font-family:Mona;src:url(fonts/mona-sans-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#eceef0,#111213);--card:light-dark(#fff,#1b1d1f);--sunk:light-dark(#f3f4f6,#24272a);--tx:light-dark(#131517,#f1f3f4);--mu:light-dark(#565c63,#a3a9b0);--ln:light-dark(#d9dce0,#32363a);--pm:light-dark(#2563c9,#5b95f5);--kx:light-dark(#0a8f6a,#1fa37c);--wn:light-dark(#8a4300,#f2b56b);--hair:light-dark(rgb(0 0 0/.12),rgb(255 255 255/.18));--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Mona,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1160px;margin:auto;padding:28px 20px 140px}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+.mu{color:var(--mu)}.sm{font-size:14px}
+.wide{font-stretch:118%;font-weight:800;letter-spacing:-.02em;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pm);outline-offset:2px}
+/* Keeps what you tab to clear of the filters */
+#list :is(button,summary,a,.ch),main>details summary{scroll-margin:72px 0 90px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-const G=[{"id": "401874424", "lg": "CFB", "t": "2026-12-29T19:00Z", "h": "South Carolina", "a": "East Carolina", "hr": "6-6", "ar": "7-5", "mk": -15.0, "rng": [-15.5, -14.5], "bh": -14.0, "ba": 16.0, "n": 6, "open": -11.5, "pub": [75, 93], "note": "South Carolina QB LaNorris Sellers is expected to play the whole game. Edge rusher Dylan Stewart has opted out. The line has gone from -11.5 to about -15.", "move": "South Carolina"}, {"id": "401874425", "lg": "CFB", "t": "2026-12-29T22:30Z", "h": "Clemson", "a": "Oklahoma State", "hr": "8-4", "ar": "8-4", "mk": -2.5, "rng": [-2.5, -2.5], "bh": -1.5, "ba": 3.0, "n": 6, "open": 2.5, "pub": [38, 56], "note": "Oklahoma State QB Drew Mestemaker opted out, and Clemson went from getting 2.5 to laying 2.5. ESPN's columnist still likes Oklahoma State with backup Broderick Vehrs.", "move": "Clemson"}, {"id": "401874426", "lg": "CFB", "t": "2026-12-30T02:00Z", "h": "Oregon", "a": "Houston", "hr": "8-4", "ar": "9-3", "mk": -3.0, "rng": [-3.5, -3.0], "bh": -2.5, "ba": 4.0, "n": 6, "open": -4.0, "pub": [61, 56], "note": "Watch Houston QB Conner Weigman. He missed the last two games with a throwing shoulder injury.", "move": null}, {"id": "401874427", "lg": "CFB", "t": "2026-12-30T16:30Z", "h": "Auburn", "a": "Louisville", "hr": "8-4", "ar": "8-4", "mk": -7.5, "rng": [-7.5, -7.5], "bh": -7.0, "ba": 8.5, "n": 6, "open": -7.0, "pub": [67, 91], "note": "Louisville is without QB Lincoln Keinholz and RB Isaac Brown. Backup QB Davin Wydner has thrown five passes all season.", "move": null}, {"id": "401874428", "lg": "CFB", "t": "2026-12-30T20:00Z", "h": "Kentucky", "a": "Penn State", "hr": "8-4", "ar": "7-5", "mk": -3.0, "rng": [-3.5, -3.0], "bh": -2.5, "ba": 3.5, "n": 6, "open": -3.0, "pub": [68, 73], "note": "Penn State TE Andrew Rappleyea opted out. Kentucky expects most of its top players.", "move": null}, {"id": "401874299", "lg": "CFB", "t": "2026-12-31T00:30Z", "h": "Utah", "a": "Miami", "hr": "13-0", "ar": "12-2", "mk": 1.5, "rng": [1.0, 1.5], "bh": 2.5, "ba": 1.0, "n": 6, "open": 1.5, "pub": [66, 86], "note": "", "move": null}, {"id": "401874429", "lg": "CFB", "t": "2026-12-31T17:00Z", "h": "Nebraska", "a": "Florida", "hr": "7-5", "ar": "8-4", "mk": 2.5, "rng": [2.5, 3.0], "bh": 3.5, "ba": -2.0, "n": 6, "open": 2.5, "pub": [29, 15], "note": "Watch Florida RB Jadan Baugh, who could opt out.", "move": null}, {"id": "401874396", "lg": "CFB", "t": "2026-12-31T19:00Z", "h": "UCLA", "a": "SMU", "hr": "10-3", "ar": "7-5", "mk": -4.5, "rng": [-4.5, -4.5], "bh": -3.5, "ba": 6.0, "n": 6, "open": -4.5, "pub": [60, 48], "note": "SMU lost four of its last five. UCLA has no reported opt-outs, but Ty Dieffenbach is injured.", "move": null}, {"id": "401874430", "lg": "CFB", "t": "2026-12-31T20:45Z", "h": "Ole Miss", "a": "USC", "hr": "8-4", "ar": "9-3", "mk": 1.5, "rng": [1.0, 1.5], "bh": 2.5, "ba": 1.0, "n": 6, "open": 1.5, "pub": [70, 75], "note": "Both starting QBs are expected to play. USC is a slight favorite at most books.", "move": null}, {"id": "401874431", "lg": "CFB", "t": "2027-01-01T00:30Z", "h": "Missouri", "a": "Baylor", "hr": "7-5", "ar": "6-6", "mk": -3.0, "rng": [-3.0, -2.5], "bh": -2.5, "ba": 3.5, "n": 6, "open": -7.0, "pub": [76, 76], "note": "Baylor QB DJ Lagway is in the portal and the head coach was fired, yet the line fell from Missouri -7 to -3. Missouri QB Austin Simmons is out too, and RB Jamal Roberts (wrist) is uncertain.", "move": "Baylor"}, {"id": "401873156", "lg": "NFL", "t": "2027-01-01T01:15Z", "h": "Bengals", "a": "Ravens", "hr": "9-5", "ar": "4-9-1", "mk": -7, "rng": [-7, -6.5], "bh": -6.0, "ba": 7.5, "n": 5, "note": "Joe Burrow is playing through a rib injury this week.", "move": null}, {"id": "401874320", "lg": "CFB", "t": "2027-01-01T17:00Z", "h": "Notre Dame", "a": "Iowa", "hr": "11-1", "ar": "11-2", "mk": -9.5, "rng": [-10.0, -9.5], "bh": -9.0, "ba": 10.5, "n": 6, "open": -10.5, "pub": [35, 49], "note": "", "move": null}, {"id": "401874342", "lg": "CFB", "t": "2027-01-01T21:00Z", "h": "Georgia", "a": "BYU", "hr": "12-1", "ar": "11-2", "mk": -17.5, "rng": [-17.5, -17.0], "bh": -16.0, "ba": 18.5, "n": 6, "open": -16.5, "pub": [37, 36], "note": "", "move": null}, {"id": "401874321", "lg": "CFB", "t": "2027-01-02T01:00Z", "h": "Wake Forest", "a": "Texas", "hr": "12-1", "ar": "11-3", "mk": 3.0, "rng": [3.0, 3.5], "bh": 4.0, "ba": -2.5, "n": 6, "open": 3.5, "pub": [68, 74], "note": "", "move": null}, {"id": "401874432", "lg": "CFB", "t": "2027-01-02T17:00Z", "h": "Wisconsin", "a": "Oklahoma", "hr": "8-4", "ar": "8-4", "mk": 3.0, "rng": [2.5, 3.0], "bh": 3.5, "ba": -2.5, "n": 6, "open": 5.5, "pub": [33, 62], "note": "No major opt-outs reported on either side. Oklahoma has dropped from -5.5 to about -3.", "move": null}, {"id": "401874433", "lg": "CFB", "t": "2027-01-02T20:30Z", "h": "Louisiana Tech", "a": "Memphis", "hr": "9-4", "ar": "8-4", "mk": 8.5, "rng": [7.5, 8.5], "bh": 9.5, "ba": -7.0, "n": 6, "open": -2.5, "pub": null, "note": "Louisiana Tech lost its coach and its two main QBs. Memphis QB Marcus Stokes is in the portal too. The line swung from Louisiana Tech -2.5 to Memphis -8.5.", "move": "Memphis"}, {"id": "401873160", "lg": "NFL", "t": "2027-01-02T21:30Z", "h": "Jaguars", "a": "Commanders", "hr": "10-4", "ar": "6-7-1", "mk": -7.5, "rng": [-7.5, -7.5], "bh": -7.0, "ba": 9.0, "n": 5, "note": "Trevor Lawrence has cleared the concussion protocol and starts this Sunday.", "move": null}, {"id": "401923399", "lg": "CFB", "t": "2027-01-02T21:30Z", "h": "North Dakota State", "a": "Ohio", "hr": "10-3", "ar": "8-4", "mk": -10.0, "rng": [-10.5, -10.0], "bh": -9.5, "ba": 11.0, "n": 6, "open": -10.0, "pub": null, "note": "", "move": null}, {"id": "401874395", "lg": "CFB", "t": "2027-01-03T00:30Z", "h": "LSU", "a": "Iowa State", "hr": "7-5", "ar": "6-6", "mk": -7.0, "rng": [-7.5, -6.5], "bh": -6.5, "ba": 7.5, "n": 6, "open": -6.5, "pub": [82, 97], "note": "The portal opens two days after this game, so LSU opt-outs could keep coming.", "move": null}, {"id": "401873158", "lg": "NFL", "t": "2027-01-03T01:00Z", "h": "Chargers", "a": "Chiefs", "hr": "2-12", "ar": "9-5", "mk": 8, "rng": [7.5, 8.5], "bh": 9.0, "ba": -7.0, "n": 5, "note": "", "move": null}, {"id": "401873164", "lg": "NFL", "t": "2027-01-03T18:00Z", "h": "Falcons", "a": "Saints", "hr": "4-10", "ar": "4-10", "mk": -1.5, "rng": [-2, -1.5], "bh": -0.5, "ba": 2.5, "n": 5, "note": "Daniel Jones makes his first Falcons start this Sunday. Saints QB Tyler Shough is out this week.", "move": null}, {"id": "401873162", "lg": "NFL", "t": "2027-01-03T18:00Z", "h": "Browns", "a": "Colts", "hr": "8-6", "ar": "4-10", "mk": -5.5, "rng": [-6, -5.5], "bh": -4.5, "ba": 6.5, "n": 5, "note": "", "move": null}, {"id": "401873165", "lg": "NFL", "t": "2027-01-03T18:00Z", "h": "Cowboys", "a": "Giants", "hr": "5-9", "ar": "8-5-1", "mk": -2.5, "rng": [-2.5, -2.5], "bh": -1.5, "ba": 3.0, "n": 5, "note": "", "move": null}, {"id": "401873166", "lg": "NFL", "t": "2027-01-03T18:00Z", "h": "Titans", "a": "Steelers", "hr": "3-11", "ar": "8-5-1", "mk": 2.5, "rng": [1.5, 2.5], "bh": 3.0, "ba": -1.5, "n": 5, "note": "Will Howard makes his first start for Pittsburgh this Sunday, so this line could move a lot.", "move": null}, {"id": "401873161", "lg": "NFL", "t": "2027-01-03T18:00Z", "h": "Dolphins", "a": "Bills", "hr": "1-13", "ar": "12-2", "mk": 16, "rng": [15.5, 16.5], "bh": 17.0, "ba": -15.0, "n": 5, "note": "", "move": null}, {"id": "401873163", "lg": "NFL", "t": "2027-01-03T18:00Z", "h": "Jets", "a": "Vikings", "hr": "5-9", "ar": "10-4", "mk": 3.5, "rng": [3.5, 3.5], "bh": 5.0, "ba": -3.0, "n": 5, "note": "", "move": null}, {"id": "401873159", "lg": "NFL", "t": "2027-01-03T18:00Z", "h": "Buccaneers", "a": "Rams", "hr": "5-9", "ar": "8-6", "mk": 4.5, "rng": [4.5, 4.5], "bh": 5.5, "ba": -3.0, "n": 5, "note": "", "move": null}, {"id": "401873167", "lg": "NFL", "t": "2027-01-03T18:00Z", "h": "Panthers", "a": "Seahawks", "hr": "8-6", "ar": "9-5", "mk": 3.5, "rng": [3.5, 3.5], "bh": 4.5, "ba": -3.0, "n": 5, "note": "", "move": null}, {"id": "401873168", "lg": "NFL", "t": "2027-01-03T21:05Z", "h": "Cardinals", "a": "Raiders", "hr": "4-10", "ar": "5-9", "mk": 3, "rng": [3, 3.5], "bh": 3.5, "ba": -2.5, "n": 5, "note": "Maxx Crosby's shoulder is the injury to watch for the Raiders.", "move": null}, {"id": "401873169", "lg": "NFL", "t": "2027-01-03T21:25Z", "h": "Bears", "a": "Lions", "hr": "11-3", "ar": "11-3", "mk": -3.5, "rng": [-3.5, -3.5], "bh": -3.0, "ba": 4.5, "n": 5, "note": "Amon-Ra St. Brown has a broken rib. Detroit also plays Monday night, so it's on a short week.", "move": null}, {"id": "401873170", "lg": "NFL", "t": "2027-01-03T21:25Z", "h": "49ers", "a": "Eagles", "hr": "13-1", "ar": "4-10", "mk": -16.5, "rng": [-17.5, -16.5], "bh": -15.5, "ba": 17.5, "n": 5, "note": "San Francisco could clinch the top seed this weekend. If it does, check whether it rests starters before you lay this many points.", "move": null}, {"id": "401873157", "lg": "NFL", "t": "2027-01-04T01:20Z", "h": "Patriots", "a": "Broncos", "hr": "8-6", "ar": "11-3", "mk": 3.5, "rng": [3.5, 3.5], "bh": 4.0, "ba": -3.0, "n": 5, "note": "Drake Maye is out, and Tommy DeVito is starting. Denver has a sick defensive line this week and has lost LB Alex Singleton.", "move": null}, {"id": "401873171", "lg": "NFL", "t": "2027-01-05T01:15Z", "h": "Packers", "a": "Texans", "hr": "8-6", "ar": "5-9", "mk": -4.5, "rng": [-4.5, -4.5], "bh": -3.5, "ba": 5.5, "n": 5, "note": "", "move": null}],tz={timeZone:'America/New_York'},$=q=>document.querySelector(q),s=n=>n>0?'+'+n:n<0?'\u2212'+-n:'PK';let f='all',S={};
-const F=[['all','All',()=>1],['cfb','Bowls',g=>g.lg=='CFB'],['nfl','NFL',g=>g.lg=='NFL'],['mv','Big moves',g=>g.move]];
-const ver=g=>{const v=S['l:'+g.id];if(v===undefined)return'';return v>=g.bh?`<p class="v t">Take ${g.h} ${s(v)}</p>`:-v>=g.ba?`<p class="v t">Take ${g.a} ${s(-v)}</p>`:'<p class="v">Pass at this number</p>'};
-function draw(){if($('#l').contains(document.activeElement)&&document.activeElement.tagName=='INPUT'){for(const g of G){const e=$('#v'+g.id);if(e)e.innerHTML=ver(g)}return}
-$('#n').innerHTML=F.map(x=>`<button data-f="${x[0]}" aria-pressed="${x[0]==f}">${x[1]} ${G.filter(x[2]).length}</button>`).join('');let d='',h='';
-for(const g of G.filter(F.find(x=>x[0]==f)[2])){const t=new Date(g.t),k=t.toLocaleDateString('en-US',{...tz,weekday:'long',month:'short',day:'numeric'});if(k!=d){h+=`<h2>${k}</h2>`;d=k}
-h+=`<article><div class="r"><div><h3>${g.a} at ${g.h}</h3><p class="mu">${t.toLocaleTimeString('en-US',{...tz,hour:'numeric',minute:'2-digit'})} ET. Market ${g.h} ${s(g.mk)}</p></div><label>${g.h} line<input type="number" step="0.5" min="-60" max="60" data-g="${g.id}" value="${S['l:'+g.id]??''}"></label></div><p class="buy">Take <b>${g.a} ${s(g.ba)}</b> or better, or <b>${g.h} ${s(g.bh)}</b> or better</p>${g.move?`<p class="mv">Moved at least 3 points toward ${g.move}</p>`:''}${g.note?`<p class="nt">${g.note}</p>`:''}<div id="v${g.id}" aria-live="polite">${ver(g)}</div></article>`}$('#l').innerHTML=h}
-document.onclick=e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;draw()}};$('#l').oninput=e=>{const k='l:'+e.target.dataset.g,v=e.target.valueAsNumber;pi.state.change(d=>{if(Number.isFinite(v))d[k]=v;else delete d[k]})};
-pi.state.watch(x=>{S=x||{};draw()});
+/* Header */
+header{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+h1{font-size:clamp(34px,5.4vw,56px)}
+header .mu{max-width:56ch;margin-top:10px}
+#next{display:grid;gap:2px;text-align:right}#next b{font-size:28px}
+
+#feeds{display:flex;flex-wrap:wrap;gap:4px 18px;margin:28px 0 14px;font-size:14px;color:var(--mu)}#feeds i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;opacity:.45}#feeds .on i{opacity:1}
+.tick{animation:tick 1.6s ease-out}@keyframes tick{0%,30%{background:color-mix(in srgb,var(--pm) 26%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--pm) 26%,transparent);border-radius:3px}}
+
+/* Filters */
+#top{position:sticky;top:0;z-index:5;margin:22px -20px 20px;background:var(--bg);display:flex}
+nav{flex:0 1 auto;min-width:0;padding:8px 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{min-height:44px;padding:0 15px;border:0;border-radius:99px;background:none;white-space:nowrap;font-weight:550;color:var(--mu)}
+nav button:hover{color:var(--tx);background:var(--card)}
+nav button[aria-current]{background:var(--tx);color:var(--bg)}
+#sub{display:flex;flex-wrap:wrap;gap:4px;margin:-8px -12px 20px}#sub:empty{display:none}#sub button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--mu);font-size:15px;font-weight:550}#sub button:hover{color:var(--tx)}#sub button[aria-pressed=true]{color:var(--tx);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}#sub small{font-size:13px;margin-left:5px;font-weight:450;display:inline-block}.cl{min-height:44px;margin:-12px 0;padding:0 0 0 12px;border:0;background:none;color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+nav small{font-size:13px;margin-left:5px;font-weight:450}
+
+/* Logo disc: white so every mark reads on its own colour */
+.disc{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--hair)}
+.disc{font-size:12px;font-weight:700;color:#131517}.disc img{width:72%;height:72%;object-fit:contain}
+
+/* Under way or final */
+.score{display:flex;gap:26px;font-size:46px}.score small{font-size:15px;font-weight:650;letter-spacing:0;font-stretch:100%;margin-left:6px;color:var(--mu)}
+.cush{margin-top:12px}.cush b{display:inline-block;margin-right:6px;padding:3px 11px;border-radius:99px;font-size:15px;font-weight:650;box-shadow:inset 0 0 0 1.5px var(--tx)}.cush .yes{background:var(--tx);color:var(--card)}
+.nowp{margin-top:10px}
+
+.noload button{min-height:44px;margin-top:14px;padding:0 20px;border:0;border-radius:99px;background:var(--tx);color:var(--bg);font-size:15px;font-weight:700}
+.take{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:12px 0;min-height:44px}.take button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--tx);color:var(--bg);font-size:15px;font-weight:700}.take .undo{background:none;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--tx)}
+#nosave:not(:empty){margin:0 0 12px;padding:12px 16px;border-radius:var(--r);background:var(--card);color:var(--wn);font-weight:650}
+#list{overflow-anchor:none}article:focus{outline:none}article:focus-visible{outline:2px solid var(--pm);outline-offset:2px}
+#paste{width:min(560px,calc(100vw - 28px));padding:22px;border:0;border-radius:var(--r);background:var(--card);color:var(--tx)}#paste::backdrop{background:rgb(0 0 0/.55)}#paste h2{margin:0 0 4px}#paste textarea{display:block;width:100%;margin:14px 0;padding:12px 14px;border:1.5px solid var(--mu);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}#paste button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--tx);color:var(--bg);font-weight:700}
+/* Review */
+.big1{max-width:62ch}.big1 .wide{display:block;font-size:clamp(64px,13vw,132px);margin-bottom:14px}.big1 p{font-size:19px}
+.ask{margin-top:28px;padding:20px;border-radius:var(--r);background:var(--card);max-width:760px}.ask label{display:block;font-size:19px;font-weight:650;line-height:1.35}
+.ask textarea{display:block;width:100%;margin:14px 0 8px;padding:12px 14px;border:1.5px solid var(--mu);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;resize:vertical}
+.sts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.sts button{min-height:44px;padding:6px 16px;border:0;border-radius:22px;background:var(--sunk);font-size:15px;font-weight:600;text-align:left}.sts button:hover{box-shadow:inset 0 0 0 1.5px var(--mu)}
+.rvs{max-width:760px}.rvs h2{margin-bottom:2px}.rvs h2 small{font-size:15px;font-weight:550;color:var(--mu)}.rvs ul{margin-top:12px;border-radius:var(--r);background:var(--card)}
+.rvs li{padding:8px}.rvs li+li{padding-top:0}.why2{padding:6px 12px;overflow-wrap:anywhere}
+.spn{margin-bottom:26px;width:fit-content}.ssn{width:100%;max-width:760px;margin-top:22px;border-collapse:collapse;font-size:16px}.ssn th,.ssn td{padding:11px 14px 11px 0;border-bottom:1px solid var(--ln);text-align:left}.ssn thead th{font-size:14px;font-weight:550;color:var(--mu)}h2+.ssn{margin-top:0}
+.sub{display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;margin:12px 0 0}
+
+h2{font-size:22px;font-stretch:112%;font-weight:750;letter-spacing:-.01em;line-height:1.25;margin:38px 0 12px}
+
+/* Game */
+article:focus{outline:none}article{background:var(--card);border-radius:var(--r);padding:4px 14px 12px;margin-bottom:8px;scroll-margin-top:72px}
+/* One row per game: a line that opens it, over the two sides */
+.row{display:flex;align-items:center;gap:4px 12px;width:100%;min-height:44px;padding:4px;border:0;background:none;text-align:left;font-size:15px;color:var(--mu)}
+.row b{color:var(--tx);font-weight:650}.row .rt{margin-left:auto;text-align:right}.row::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 0 2px;border:solid var(--mu);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .18s}
+.row[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}.row:hover b{text-decoration:underline;text-underline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.edgeb{display:flex;align-items:center;min-height:44px;margin-top:4px;padding:0 4px;border:0;background:none;text-align:left;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.why{padding:2px 4px 8px;max-width:72ch}.why button{min-height:44px;padding:0;border:0;background:none;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.body{padding:16px 6px 0}
+.top{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;color:var(--mu);font-size:14px;margin-bottom:12px}
+.top b{color:var(--tx);font-weight:650}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px}.gm .split{margin-top:0}
+.side{display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:52px;padding:6px 14px;border:0;border-radius:10px;background:var(--sunk);text-align:left;transition:background .16s,color .16s}
+.side{flex-wrap:wrap}.side .nm{flex:1 1 2em;min-width:0;font-size:18px;font-weight:700;line-height:1.2}.side small{display:block;font-size:14px;font-weight:450;color:var(--mu)}
+.side .wide{margin-left:auto;font-size:26px;white-space:nowrap}.side .ab{display:none}
+.side:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--c2)}
+.side[aria-pressed=true]{background:var(--c);color:var(--k);box-shadow:inset 0 0 0 1px var(--hair)}.side[aria-pressed=true] small{color:inherit}
+/* A tick on the logo, so your side never depends on colour alone */
+.side[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c2)}.side[aria-pressed=true] .disc{position:relative}.side[aria-pressed=true] .disc::after{content:"\2713";position:absolute;right:-6px;bottom:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--tx);color:var(--card);font-size:13px;font-weight:800;line-height:1;outline:1px solid transparent}
+.side:disabled{cursor:default}
+.split{margin-top:14px}
+.split .bar{display:flex;gap:2px;height:12px;margin-top:6px}.split .bar i{background:var(--c2);min-width:4px}.split .bar i:first-child{border-radius:6px 0 0 6px}.split .bar i:last-child{border-radius:0 6px 6px 0}
+.split p{display:flex;justify-content:space-between;gap:10px;font-size:14px}.split b{font-size:16px;white-space:nowrap}
+.cov{display:grid;grid-template-columns:auto auto auto 1fr;gap:4px 28px;align-items:start;margin-bottom:14px}
+.cov h3{grid-column:1/-1;font-size:16px;font-weight:650}
+.cov p{font-size:14px;color:var(--mu)}.cov .wide{display:block;font-size:34px;color:var(--tx);margin-bottom:4px}
+.cov small{display:block;font-size:13px}.gap{margin-bottom:14px}.gap b{font-size:21px;font-weight:750;font-stretch:110%;line-height:1.2;margin-right:8px}.ml{max-width:560px;margin-bottom:18px}
+.lane{display:grid;grid-template-columns:82px 1fr 92px;align-items:center;gap:12px;min-height:27px;font-size:14px}
+.lane span:last-child{text-align:right;white-space:nowrap}
+.lane .tr{position:relative;height:12px}.lane .tr::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ln)}
+.lane .tr::after{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;border-left:2px solid var(--tx);margin-left:-1px}
+.lane .tr i{position:absolute;top:0;bottom:0;background:var(--mu)}.lane .tr i.up{background:var(--c2);border-radius:0 4px 4px 0}.lane .tr i.dn{border-radius:4px 0 0 4px}
+.lx{color:var(--mu);min-height:20px}.lx .tr{white-space:nowrap;height:auto;display:flex;justify-content:space-between}.lx .tr::before,.lx .tr::after{display:none}
+.note{margin-top:16px}
+/* About 70 characters a line */
+.note,dd,.how p,.why p,.pm p.mu,.pm .full>p,.sub p,#list>.mu,main>details p{max-width:50ch}
+.meta{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px;font-size:14px;color:var(--mu)}.meta b{color:var(--tx);font-weight:600}.meta .warn{color:var(--wn)}
+details{border-top:1px solid var(--ln);margin-top:14px}details+details{margin-top:0}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:650;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;margin:0 6px;border:solid var(--mu);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .18s}
+details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+#list{overflow-anchor:none}.shut{padding-bottom:4px}.line1{padding-top:0;padding-bottom:0;margin-bottom:4px}.shut .side{min-height:60px}.shut .side .wide{font-size:24px}
+dl{display:grid;grid-template-columns:130px 1fr;gap:12px 16px;font-size:15px;padding:4px 0 18px}dt{color:var(--mu)}
+.fm{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:4px}.fm b{font-weight:650}
+
+/* Polymarket inside a game */
+.pm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px;padding:2px 0 22px;font-size:15px}.pm>p,.pm .full{grid-column:1/-1}.pm h3{font-size:17px;font-weight:700;margin-bottom:2px}.pm .mu{font-size:14px}
+.ch{position:relative;height:168px;margin:16px 0 30px 38px;touch-action:pan-y;cursor:crosshair}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ch .l{fill:none;stroke:var(--c2);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}.ch .a{fill:var(--c2);opacity:.12}
+.ch hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:1px solid var(--ln)}.ch hr.half{border-top:1px dashed var(--mu)}
+.ch i{position:absolute;font-style:normal;font-size:13px;color:var(--mu);line-height:1}.ch .yl{left:-38px;transform:translateY(-50%)}.ch .xl{top:calc(100% + 9px)}
+.ch .dot{width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--c2);box-shadow:0 0 0 2px var(--card);pointer-events:none}
+.rg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;align-items:end;margin-top:14px}
+.rg p{text-align:center;font-size:14px}.rg b{display:block;font-size:15px}.rg i{display:block;border-radius:5px 5px 0 0;background:var(--ln);margin:4px 0 6px}.rg .on i{background:var(--c2)}.rg .on span{font-weight:750}
+.ev{display:grid;grid-template-columns:128px 1fr auto;gap:2px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--ln)}.ev small{display:block;font-size:13px;color:var(--mu)}
+.ev .tag{justify-self:end;font-size:14px;font-weight:650;padding:3px 11px;border-radius:99px;background:var(--tx);color:var(--card)}.ev .no{background:none;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--tx)}.ev .eh{background:none;color:var(--mu);font-weight:450;padding-right:0}
+
+.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+
+/* Two-dot tracks */
+.tk{position:relative;height:28px}.tk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ln)}
+.tk u{position:absolute;top:2px;bottom:2px;border-left:2px solid var(--tx);margin-left:-1px}
+.tk s{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--ln)}
+.tk i{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}.tk .p,.key .p,#feeds .p{background:var(--pm)}.tk .k,.key .k,#feeds .k{background:var(--kx);border-radius:3px!important}.tk .b,.key .b,#feeds .b{background:var(--card);border:3px solid var(--tx)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;align-items:center}.key i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:7px}
+.lead{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-bottom:26px}
+.lead button{display:grid;gap:12px;align-content:space-between;min-height:176px;padding:16px;border:0;border-radius:var(--r);background:var(--c);color:var(--k);text-align:left;font-size:15px;line-height:1.35;font-weight:550;box-shadow:inset 0 0 0 1px var(--hair)}.lead .wide{display:block;font-size:clamp(34px,4.4vw,52px);margin-bottom:6px}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--card);border-radius:99px;padding:3px}.seg button{min-height:44px;border:0;border-radius:99px;background:none;padding:0 14px;font-size:14px;font-weight:600;color:var(--mu)}.seg button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.rows{background:var(--card);border-radius:var(--r);padding:4px 0}
+.rows button,.rows .ax{display:grid;grid-template-columns:196px minmax(0,1fr) 78px 66px 58px 196px;gap:16px;align-items:center;width:100%;padding:8px 20px;border:0;background:none;text-align:left;font-size:15px}
+.rows .ax{font-size:14px;color:var(--mu);align-items:end}.rows .ax .r,.rows .r{text-align:right}
+.rows li+li{border-top:1px solid var(--ln)}.rows li button:hover{background:var(--sunk)}
+.rows .who{display:flex;gap:12px;align-items:center;font-weight:700;line-height:1.25}.rows small{display:block;font-weight:450;font-size:13px;color:var(--mu)}
+.rows .r b{font-size:17px}.axl{position:relative;height:18px}.axl span{position:absolute;transform:translateX(-50%)}
+.win{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;text-align:right}.ax .win{display:block}.win svg{width:86px;height:32px;overflow:visible}.win path{fill:none;stroke:var(--c2);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+
+.tk .k{width:19px;height:19px;margin:-9.5px}
+
+/* What works */
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.how>p,.how .big{grid-column:1/-1}.how section{background:var(--card);border-radius:var(--r);padding:20px 22px}.how h2{margin:0;letter-spacing:0;font-size:19px;font-stretch:110%;font-weight:750;line-height:1.25;margin-bottom:8px}
+.how table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}.how th{text-align:left;color:var(--mu);font-weight:450}.how th,.how td{padding:8px 8px 8px 0;border-bottom:1px solid var(--ln);vertical-align:top}.how a{color:inherit;text-underline-offset:3px}
+.mv{display:grid;grid-template-columns:130px 1fr 150px;gap:4px 18px;align-items:center;font-size:15px;margin-top:6px}
+
+@media(max-width:860px){.rows button,.rows .ax{grid-template-columns:minmax(0,1fr) minmax(74px,max-content) minmax(54px,max-content) minmax(54px,max-content);gap:4px 8px;padding:12px 16px}.rows .tkc{grid-column:1/-1;grid-row:2}.rows .win{grid-column:1/-1;grid-row:3}.rows .ax .win{display:none}.rows .disc{width:34px;height:34px}.gm,.pm,.how,.evs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:16px}main{padding:20px 14px 130px}#top{margin:16px -14px 14px}nav{padding:8px 14px}header{gap:12px}h1{font-size:min(7.7vw,44px)}header .mu{margin-top:6px;font-size:15px}#next{display:flex;gap:8px;align-items:baseline}#next .mu{margin:0}#next b{font-size:19px}
+article{padding:0 8px 8px;margin-bottom:6px}.side{gap:9px;min-height:48px;padding:4px 10px}.side .disc{width:32px;height:32px}.side .nm{font-size:16px}.side .ab{display:inline}.side .fu,.side small,.row .tg{display:none}.body{padding:12px 4px 0}.cov .wide{font-size:27px}.score{font-size:40px}.side .wide{font-size:22px}.cov{gap:4px 22px}.lane{grid-template-columns:68px 1fr 88px;gap:8px}
+.lx .tr{justify-content:center}.lx .tr span:nth-child(odd),.lx>span:last-child,.x{display:none}.ev{grid-template-columns:1fr auto}.ev .vl{grid-column:1/-1;grid-row:2}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}
+.lead{grid-auto-flow:row}.lead button{min-height:0}.seg{width:100%}.seg button{flex:1;padding:0 6px}.mv{grid-template-columns:1fr auto}.mv .tk{grid-column:1/-1;grid-row:2}.how section{padding:18px 16px}}
+.mk{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:3px 11px;border-radius:14px;font-size:14px;line-height:1.4;font-weight:700;box-shadow:inset 0 0 0 1.5px currentColor}
+.mk svg{flex:none;width:11px;height:10px}.mk path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mk.covering{background:var(--k);color:var(--c);box-shadow:none}.mk.won{background:var(--tx);color:var(--card);box-shadow:none}
+@media(max-width:374px){nav{gap:1px}}
+@media(max-width:359px){.side .nm{flex-basis:0}.cov{grid-template-columns:repeat(3,auto);gap:4px 12px}.cov .wide{font-size:23px}}
+/* A side as a block of its color */
+.pt{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--c);color:var(--k);box-shadow:inset 0 0 0 1px var(--hair)}.pt .id{min-width:0}.pt b{display:block;font-size:20px;line-height:1.2}.pt small{display:block;font-size:14px;line-height:1.35}.pt>.wide{font-size:40px;white-space:nowrap}.pt .u{grid-column:3;justify-self:end;font-size:14px;font-weight:650}.pt .disc{grid-row:span 2}.pt.none{background:var(--sunk);color:var(--tx)}
+/* The same tile in a list, and as an outline for a lean */
+.pt.s1{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;width:100%;padding:8px 12px;border-radius:10px}.pt.s1 b{font-size:17px}.pt.s1 .disc{width:34px;height:34px;grid-area:1/1/span 2}.pt.s1 .id{grid-area:1/2/span 2}.pt.s1>.wide{font-size:24px;align-self:end;grid-area:1/3;justify-self:end}.pt.s1 .u{align-self:start;grid-row:2}.pt.s1:not(:has(.u))>.wide{grid-row:span 2;align-self:center}
+.pt .mk{margin:0;justify-self:start}.pt .mk.won{background:var(--k);color:var(--c)}.pt.s1:has(.mk) .id{grid-row:1/2}.pt.s1 .mk{grid-column:2;grid-row:2;margin-top:4px}.pt.s1:has(.mk) .u{grid-row:2;align-self:center}
+.pt.ol{background:none;color:var(--tx);box-shadow:inset 0 0 0 2px var(--c2)}.pt.ol .mk.covering{background:var(--tx);color:var(--card)}
+@media(min-width:641px){.pt.s1:has(.mk){grid-template-columns:auto minmax(0,1fr) auto 84px}.pt.s1:has(.mk) .id{grid-row:1/span 2}.pt.s1 .mk{grid-column:3;grid-row:1/span 2;align-self:center;margin:0}.pt.s1:has(.mk)>:is(.wide,.u){grid-column:4;justify-self:end}.pt.s1:has(.mk) .u{align-self:start}}
+.jp{display:block;width:100%;min-width:0;padding:0;border:0;border-radius:10px;background:none;text-align:left}.jp:hover b{text-decoration:underline;text-underline-offset:3px}
+html{scroll-padding:76px 0 24px}
+/* My picks */
+.al{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 8px;padding:10px 16px;min-height:52px;border-radius:var(--r);background:var(--card)}.al button{min-height:44px;margin-left:auto;padding:0 18px;border-radius:99px;border:0;background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700}
+.sl{background:var(--card);border-radius:var(--r);padding:4px 16px}
+#list:has(>.sum),#list:has(>.lean){max-width:760px}
+.li{border-bottom:1px solid var(--ln)}.li:last-child{border:0}
+.who2{display:flex;gap:14px;align-items:center;width:100%;min-height:68px;padding:10px 0;border:0;background:none;text-align:left}.who2 .disc{box-shadow:0 0 0 3px var(--c2)}.who2 .tx{flex:1;min-width:0}.who2 b{display:block;font-size:19px;line-height:1.25}.who2 .wide{white-space:nowrap}.who2 small{display:block;color:var(--mu);font-size:14px;line-height:1.35}.who2:hover .tx b{text-decoration:underline;text-underline-offset:3px}
+.who2 .un{flex:none;font-size:16px;font-weight:650;white-space:nowrap}.who2 .mk{margin:6px 0 0}.who2 .mk.covering{background:var(--tx);color:var(--card)}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;padding:2px 0 14px}.ed p{color:var(--mu);font-size:15px}.ed .sz{max-width:320px}.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px}
+.sum{margin-bottom:8px}.sum .mu{margin-top:8px;font-size:15px}.recs{display:flex;flex-wrap:wrap;gap:2px 28px;margin-bottom:10px}.recs b{font-size:28px;margin-left:4px}.one{white-space:nowrap}
+.meter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center}.meter>.wide{font-size:52px;line-height:1;grid-row:span 2;white-space:nowrap}.meter>.wide small{font-size:17px;font-stretch:100%;letter-spacing:0;font-weight:600}
+.ten{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;align-self:end}.ten i{height:20px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(128 128 128/.45)}.ten .no{background:none;box-shadow:inset 0 0 0 1.5px var(--ln)}
+.ms{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px}.ms span{white-space:nowrap}.ms b{font-size:20px}
+.fx{padding:0 0 14px 53px}.fg{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:14px}.fg b{font-weight:600}.gb{flex:none;position:relative;width:84px;height:8px;margin-left:auto;border-radius:4px;background:var(--sunk)}.gb::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;margin-left:-1px;border-left:2px solid var(--tx)}.gb i{position:absolute;top:0;bottom:0;background:var(--mu)}.gb .up{background:var(--c2);border-radius:0 4px 4px 0}.gb .dn{border-radius:4px 0 0 4px}
+.fc{display:grid;grid-template-columns:1fr 1fr 1.25fr .9fr;gap:8px}.fc b{display:block;font-size:17px;line-height:1.3}.fc small{display:block;color:var(--mu);font-size:13px;line-height:1.3}
+.none h2{margin-top:8px}.foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:18px}.bk{display:block;margin:-10px 0 12px}
+.sz{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:4px}.sz button,.nu button{min-height:44px;border:0;border-radius:10px;background:var(--sunk);font-weight:750;font-size:17px}.sz [aria-pressed=true]{background:var(--tx);color:var(--bg)}.sz :disabled{opacity:.4;cursor:default}
+.nu{display:flex;align-items:center;gap:4px;color:var(--mu)}.nu button{min-width:44px;padding:0 4px;font-size:15px;color:var(--tx)}.nu b{min-width:64px;font-size:20px;text-align:center;color:var(--tx)}
+.lk{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.sl{padding:2px 14px}.fx{padding-left:0}.meter{gap:6px 14px}.meter>.wide{font-size:44px}.row .age{display:none}.row .rt{flex-shrink:1000}}
+@media(prefers-reduced-motion:no-preference){.in article,.in .rows,.in .lead button{animation:up .32s both cubic-bezier(.2,.7,.2,1)}.in>*:nth-child(3){animation-delay:.05s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.tick{animation:none}}
+@media(forced-colors:active){.sz [aria-pressed=true],.seg [aria-pressed=true]{outline:3px solid;outline-offset:-3px}.split .bar i,.lane .tr i,.gb i,.ten i,.tk i,.rg i{forced-color-adjust:none}}
+/* Watch: price moves, the card's prices, and the news beside them */
+.wg{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr;gap:0 32px;align-items:start}.wg>section{grid-column:1;min-width:0}.wg>.nws{grid-column:2;grid-row:1/span 2}.wg>section>h2{margin-top:26px}.wg>section>h2+.sm{margin:-8px 0 10px}
+.chg h2{margin:0 0 10px}.chg ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.chg button{display:flex;gap:12px;align-items:center;width:100%;height:100%;min-height:64px;padding:12px 14px;border:0;border-radius:var(--r);background:var(--c);color:var(--k);text-align:left;font-size:15px;line-height:1.35;box-shadow:inset 0 0 0 1px var(--hair)}.chg b{display:block;font-size:17px}.chg small{display:block;font-size:14px;font-weight:650}.chg ul+.sm{margin-top:8px}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) 172px;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.wr:last-child{border:0}
+.wc{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wc b,.ww b{display:block;font-size:17px;line-height:1.3}.wc small,.ww small{display:block;color:var(--mu);font-size:13px;line-height:1.3}
+.ww{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:center}.ww .win{display:block}.ww svg{width:60px}
+.wn{grid-column:1/-1;display:grid;gap:2px;font-size:15px}
+.nws ul{margin:12px 0}.nws li{padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px;line-height:1.4;overflow-wrap:anywhere}.nws li .sm{font-size:13px;margin-top:2px}.nws a,.wn a{color:inherit;text-underline-offset:3px}.nw{padding:1px 8px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:13px}.nws .seg{width:100%}.nws .seg button{flex:1}.in1{margin-top:18px}.in1 h3{font-size:17px}
+@media(max-width:860px){.wg{grid-template-columns:minmax(0,1fr)}.wg>.nws{grid-column:1;grid-row:auto}.chg button{min-height:52px;padding:8px 12px}.chg small{display:inline;margin-left:6px}.chg ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.wr{grid-template-columns:minmax(0,1fr)}.wc{grid-row:auto}nav button{padding:0 11px}}
+@media(max-width:374px){nav{gap:1px}}
+@media(max-width:359px){nav button{padding:0 7px}nav{gap:0}}
+.nw{white-space:nowrap}
+</style></head><body><main><header><div><h1 class="wide">WCFL board</h1></div><p id="next"></p></header><div id="top"><nav id="nav" aria-label="Places"></nav></div><div id="sub" role="group" aria-label="Show"></div><p id="nosave" role="status"></p><p id="said" class="vh" role="status"></p><dialog id="paste" aria-labelledby="pasteh"><form method="dialog"><h2 id="pasteh">Your browser blocked the copy</h2><p class="mu">Copy it from here instead.</p><textarea readonly rows="9" aria-label="Text to copy"></textarea><button>Done</button></form></dialog><div id="list"></div><p id="feeds"></p>
+<details><summary>How to read this</summary><p class="mu">Market is the most common line across six sportsbooks: DraftKings, FanDuel, BetMGM, Caesars, bet365 and BetRivers. The lines come through Action Network and refresh every minute until kickoff. If that stops, the board shows the last lines it had and when they were taken. Cover chance starts from each book's odds, removes its cut, adjusts to your contest line and uses the middle result. Your contest shows even money, so 50% breaks even. Models are the average of the ratings on Prediction Tracker, where a minus means the home team loses. Public is Action Network's share of spread bets and of money. Wind and rain are from Open-Meteo.</p><p class="mu" style="margin:10px 0 18px">Polymarket is a real-money exchange, so its prices read as chances. The cover figure comes from its spread markets at your contest number. Where that number is a whole number, it uses the half points on either side and leaves out pushes. Kalshi is a regulated exchange that works the same way. Until kickoff both feed the cover figures, at the midpoint between the best buy and sell price. After kickoff a game shows its score, whether the side is covering, and the chances now. Scores come from Polymarket and can run late or be wrong. Treat each exchange as one more book, since they mostly agree with the others.</p><p class="mu" style="margin:0 0 18px">News and NFL injuries are from ESPN. Roundups, fantasy columns and videos are left out. The board checks for stories every five minutes, and for injuries every twenty. What moved is counted from the last time you had Watch open, on this device.</p></details></main>
+<template id="how"><div class="how"><p class="mu">I tested these on Prediction Tracker's results from 2010 through this season: 4,566 NFL games and 12,646 college games with a line. The percentages are wins against the spread, leaving out pushes.</p>
+<section class="big"><h2>Take numbers the market has left behind</h2><p>This is the one that worked. When the final line moved a point or more, the side it moved toward won this often at the opening number.</p><div id="mv"></div><table><tr><th>Move from opener</th><th>NFL</th><th>College</th></tr><tr><td>Half a point</td><td>599‑553, 52.0%</td><td>1369‑1245, 52.4%</td></tr><tr><td>1 to 2.5 points</td><td>1023‑827, 55.3%</td><td>3218‑2715, 54.2%</td></tr><tr><td>3 points or more</td><td>377‑244, 60.7%</td><td>1236‑884, 58.3%</td></tr></table><p style="margin-top:14px">A contest whose lines are frozen lets you do this. Wait as late as you can, then compare your number with the market. Following the move after your number has caught up won only about half the time.</p></section>
+<section><h2>Don't take a side because the models disagree with Vegas</h2><p>When the average model was 3 or more points off the line, its side went 521-531 in the NFL and 2032-2056 in college. That is a coin flip. Following last season's five most accurate models didn't produce a reliable edge either.</p></section>
+<section><h2>Don't chase the hottest system</h2><p>A model's record against the spread one year told you nothing about the next. The correlation was −0.09 in the NFL and −0.04 in college. The line itself missed by less than the average model: 10.0 points against 10.3 in the NFL, and 12.3 against 12.6 in college.</p></section>
+<section><h2>Pay attention to 3 and 7</h2><p>With a spread near 3, the favorite won by exactly 3 in 9.0% of NFL games and 7.2% of college games. Near 7, it was 6.7% and 7.3%. A half point there is worth far more than one around 5.</p></section>
+<section><h2>Blind rules don't pay</h2><p>Taking every underdog won 51.0% in the NFL and 50.2% in college. Home underdogs were 50.2% and 49.3%. In late-season and bowl games, underdogs won 51.3% of 608 decisions, too few to tell from luck.</p></section>
+<section><h2>Use the public split for the standings, not the pick</h2><p>I had no history to test public betting, so treat it as context. It can help in a pool. If you're behind, choose the less popular side when a game is close to even. If you're ahead, going with the crowd protects your lead.</p></section>
+<section><h2>Published research</h2><p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0287601" target="_blank" rel="noopener">Dmochowski, 2023</a> studied more than 5,000 NFL games and found that a line just one point off is usually enough to make a bet worth making. <a href="https://arxiv.org/abs/1710.02824" target="_blank" rel="noopener">Kaunitz and others, 2017</a> profited on soccer by using the market's own average odds to spot outliers, not by building a better model. Bookmakers then limited their accounts.</p></section>
+<section><h2>What this can't tell you</h2><p>The test uses opening and late lines recorded by Prediction Tracker, not your contest's lines. Even a real 53% edge loses often over a single week.</p></section></div></template>
+<script>
+// GitHub Pages lets a browser keep each file for ten minutes, so just after a merge a new page can run with an old script, or the other way round.
+// If that stops the board before its first draw, get every file again and reload once. What follows # in the address is still there afterwards.
+(() => {
+  const up = () => 'up' in document.documentElement.dataset;
+  const fail = () => { const l = document.querySelector('#list'); l.innerHTML = '<div class="noload" role="alert"><p>The board didn\u2019t load. Your picks are still saved in this browser.</p><button>Try again</button></div>'; l.querySelector('button').onclick = () => location.reload() };
+  let busy = false;
+  async function heal() {
+    if (up() || busy) return;
+    busy = true;
+    try {
+      if (Date.now() - Number(sessionStorage.getItem('wcfl-healed')) < 6e4) return fail();
+      sessionStorage.setItem('wcfl-healed', String(Date.now()));
+      const files = [location.pathname + location.search, ...[...document.scripts].map(s => s.getAttribute('src')).filter(Boolean)];
+      // Read each one to the end. Reloading sooner would cut off a slow download, and the old copy could stay.
+      await Promise.all(files.map(async u => (await fetch(u, { cache: 'reload', signal: AbortSignal.timeout(15000) })).arrayBuffer()));
+      location.reload();
+    } catch { fail() }
+  }
+  addEventListener('error', heal);
+  addEventListener('unhandledrejection', heal);
+})();
+</script>
+<script src="rules.js"></script>
+<script src="parts.js"></script>
+<script src="card.js"></script>
+<script src="watch.js"></script>
+<script src="sync.js"></script>
+<script>
+// Saved picks. Every change starts from what is stored now, so a second open tab can't wipe the first one's picks.
+// ok turns false when the browser refuses to save. Picks then live only in this page, and the page says so.
+// Each week's picks are saved under their own name, so one week can never show another's.
+const opened={}; // the weeks open in this page, by name
+const saved=week=>{const K='wcfl-week-'+week;let v={},/** @type {(v:Save)=>void} */f=()=>{};
+const load=()=>{try{const x=JSON.parse(localStorage.getItem(K)||'{}');if(x&&typeof x=='object'&&!Array.isArray(x))v=x}catch{}};load();
+const S={ok:true,watch(g){f=g;g(v)},change(g){if(S.ok)load();g(v);try{localStorage.setItem(K,JSON.stringify(v));S.ok=true}catch{S.ok=false}f(v);Sync.nudge()}};
+addEventListener('storage',e=>{if(S.ok&&(e.key==K||e.key==null)){load();f(v)}});return opened[week]=S};
+let pi;
+
+// One week's games, prices and market ids, from weeks/<week>.json. openWeek fills these in.
+// D: games and when their lines are from. M: a week of Polymarket prices. X: market ids. KS: Kalshi prices to start from, taken at KX_AT.
+// HOME: the odds feed's id for each home team. C: team colours, main then alternate, from ESPN's team list.
+/** @type {{stamp:string,games:Game[]}} */let D;/** @type {{stamp:string,base:number,g:Week['history']}} */let M;/** @type {Week['markets']} */let X;/** @type {Week} */let WEEK;
+let KS,KX_AT,HOME,C,WEEKS; // WEEKS: every week's name, oldest first
+let f='card',/** @type {Save} */P={};const $=q=>document.querySelector(q),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Negative numbers get a true minus on the page. Copied picks go back to a plain hyphen.
+const minus=s=>String(s).replace(/(^|[\s(])-(?=[\d.])/g,'$1−'),sg=n=>n>0?'+'+n:n===0?'PK':minus(n),tz={timeZone:'America/New_York'},tm=t=>new Date(t).toLocaleTimeString('en-US',{...tz,hour:'numeric',minute:'2-digit'})+' ET',dy=t=>new Date(t).toLocaleDateString('en-US',{...tz,weekday:'long',month:'short',day:'numeric'});
+// Live prices. X[id]: s = Polymarket event, w = away-win token, c = [home spread, token, 1 if it pays when the home side covers],
+// k = the same for Kalshi tickers. Polymarket answers a web page directly. Kalshi does not, so its prices come through RELAY.
+const RELAY='https://wcfl-kalshi-relay.vercel.app/api/kalshi';
+const N={pm:{},pmAt:0,kx:{},kxAt:0,sc:{},scAt:0,scMiss:0}; // scAt: when the score feed last answered. scMiss: how many times in a row it hasn't since
+const KQ={},W={}; // KQ: the Kalshi prices in the week file
+// A game the week file calls off is closed from then on, whatever its kickoff says.
+const OFF={canceled:'Canceled',postponed:'Postponed'},shutAt=g=>!!g.off||Date.now()>=Date.parse(g.t),fresh=t=>Date.now()-t<9e4;
+// Prices for a game that hasn't started, or its last ones before kickoff once it has.
+const pre=g=>shutAt(g)?W[g.id]||{pm:{},pmAt:0,kx:KQ}:N;
+// Chance the home side covers, from a set of quotes.
+function homeCover(g,list,q,n=g.cs){const at=x=>{const r=list.find(r=>r[0]==x),v=r&&q[r[1]];return v==null?null:r[2]?v:1-v};
+if(n%1)return at(n);const a=at(n-.5),b=at(n+.5);return a==null||b==null?null:a/(a+1-b)}
+const flip=(g,t,h)=>h==null?null:t==g.h.ab?h:1-h;
+// A game can have no Kalshi market.
+const kxHome=(g,q,n)=>X[g.id].k?homeCover(g,X[g.id].k.c,q,n):null;
+const nowCover=(g,t,n=g.cs)=>flip(g,t,homeCover(g,X[g.id].c,N.pm,n)),kxCover=(g,t,n=g.cs)=>flip(g,t,kxHome(g,N.kx,n));
+const winQ=(g,t,v)=>v==null?null:t==g.a.ab?v:1-v,nowWin=(g,t)=>winQ(g,t,N.pm[X[g.id].w]),kxWin=(g,t)=>winQ(g,t,N.kx[X[g.id].k?.w]);
+// Win chance through the week, ending on the live price, or the last one before kickoff.
+const series=g=>{const h=M.g[g.id].h,q=pre(g),v=q.pm[X[g.id].w];return v==null?h:[...h,[(q.pmAt/1000-M.base)/3600,Math.round(v*1000)]]};
+// Score, from the side's point of view. Polymarket lists football scores away first.
+const sideOf=(g,t)=>t==g.h.ab?'home':'away';
+const STANDS={won:n=>`Covered by ${n}`,lost:n=>`Missed by ${n}`,push:()=>'Push',covering:n=>`Covering by ${n}`,short:n=>`Short by ${n}`,even:()=>'On the number'};
+// A live score that hasn't been confirmed for two minutes. Finals can't go stale, and a long halftime doesn't, because the feed keeps answering.
+const stale=s=>!s.end&&Date.now()-s.at>12e4;
+// A finished score wins, from the feed or saved here earlier, so a refresh without the feed still shows the result.
+const scoreOf=g=>{const s=N.sc[g.id];return s?.end?s:shutAt(g)&&finalOf(P,g)||s};
+function standing(g,t,number=Rules.numberFor(sideOf(g,t),g.cs)){if(g.off)return{m:null,state:'void',word:OFF[g.off],end:true};const s=scoreOf(g);if(!s)return null;if(stale(s))return{...s,m:null,state:'old',word:'Score from '+at(s.at)};const side=sideOf(g,t),{state,margin}=Rules.grade({side,number},{home:s.h,away:s.a,final:s.end});
+return{...s,m:margin,state,word:STANDS[state](Math.abs(margin))}}
+const clock=s=>s.end?'Final':[s.p=='HT'?'Halftime':s.p,s.p=='HT'?'':s.c].filter(Boolean).join(' ');
+
+const get=async(u,o)=>{const r=await fetch(u,{...o,signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(String(r.status));return r.json()};
+async function pollPm(){const ids=D.games.filter(g=>!N.sc[g.id]?.end).flatMap(g=>[X[g.id].w,...X[g.id].c.map(c=>c[1])]);if(!ids.length)return;
+const r=await get('https://clob.polymarket.com/midpoints',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ids.map(i=>({token_id:i})))});
+N.pm=Object.fromEntries(Object.keys(r).filter(k=>+r[k]>=0&&+r[k]<=1).map(k=>[k,+r[k]]));N.pmAt=Date.now()}
+async function pollScores(){const L=D.games.filter(g=>shutAt(g)&&!g.off&&!N.sc[g.id]?.end);if(!L.length){N.scMiss=0;return}
+N.scAt||=Date.now();try{await askScores(L,X,N.sc);N.scAt=Date.now();N.scMiss=0}catch{N.scMiss++}}
+async function askScores(L,X,sc){const r=await get('https://gamma-api.polymarket.com/events/keyset?include_markets=false&limit=50&'+L.map(g=>'slug='+X[g.id].s).join('&'));
+for(const e of r.events||[]){const g=L.find(g=>X[g.id].s==e.slug),m=/^(\d+)-(\d+)$/.exec(e.score||'');if(g&&m&&(e.live||e.ended))sc[g.id]={a:+m[1],h:+m[2],p:e.period||'',c:e.elapsed||'',end:!!e.ended,at:Date.now()}}}
+const onKalshi=()=>D.games.some(g=>X[g.id].k);
+async function pollKx(){if(!RELAY||!onKalshi())return;const r=await get(RELAY+'?week='+WEEK.id);N.kx={...N.kx,...r.m};N.kxAt=Date.parse(r.t)}
+// Live sportsbook lines, from the feed behind Action Network's public scoreboard. It covers six books for both leagues, needs no key
+// and answers a web page directly. It isn't a published API, so if it stops answering the board keeps its last lines and shows their time.
+const BOOKS=[68,69,71,75,79,123]; // DraftKings, FanDuel, BetRivers, BetMGM, bet365, Caesars
+const middle=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return(a[(n-1)>>1]+a[n>>1])/2};
+const implied=o=>o<0?o/(o-100):100/(o+100);
+// How often a game lands on a number. 3 and 7 are from the results behind What works. The rest is the rate that reproduces the board's own figures.
+const lands=(lg,n)=>n==3?lg=='NFL'?.09:.072:n==7?lg=='NFL'?.067:.073:n?.022:0;
+// A book's chance that the home side covers the contest number: take out the juice, then walk half a point at a time. Pushes are left out.
+function homeAt(g,[l,h,a]){let p=implied(h)/(implied(h)+implied(a));for(let x=l;x!=g.cs;){const up=g.cs>x,n=x+(up?.5:-.5);
+if(x%1){const q=lands(g.lg,Math.abs(n));p=up?p/(1-q):(p-q)/(1-q)}else{const q=lands(g.lg,Math.abs(x));p=up?p*(1-q)+q:p*(1-q)}x=n}return p}
+function setLines(g,L,t){const m=middle(L.map(b=>b[0]));L=L.filter(b=>Math.abs(b[0]-m)<=3);if(L.length<3)return;
+const v=L.map(b=>b[0]),n=x=>v.filter(y=>y==x).length,top=Math.max(...v.map(n)),tied=v.filter(x=>n(x)==top),h=middle(L.map(b=>homeAt(g,b)));
+g.mk=tied.includes(g.mk)?g.mk:tied.sort((a,b)=>Math.abs(a-m)-Math.abs(b-m))[0];g.rng=[Math.min(...v),Math.max(...v)];g.nb=L.length;g.bt=t;
+// Lines move the chance to cover, never the side: a lean stays where it was when the week file was written.
+g.p=g.side==g.h.ab?h:1-h}
+// The board's lean: the side on its card, or the week file's side for the other games. It's the side the board is graded on.
+const leanOf=g=>g.card?g.card.s:g.side;
+// The side the sportsbooks like instead, once that's clear, for a game that's still open.
+const booksTurned=g=>!g.off&&!shutAt(g)&&Rules.turned(bookCover(g,leanOf(g)))?opp(g,leanOf(g)).ab:'';
+let booksAsked=0;
+async function pollBooks(){if(Date.now()-booksAsked<6e4)return;booksAsked=Date.now();
+await Promise.allSettled([['nfl','NFL'],['ncaaf','CFB']].map(async([path,lg])=>{const open=D.games.filter(g=>g.lg==lg&&!shutAt(g));if(!open.length)return;
+const r=await get(`https://api.actionnetwork.com/web/v2/scoreboard/${path}?periods=event&bookIds=${BOOKS}`);
+for(const g of open){const e=r.games?.find(e=>e.home_team_id==HOME[g.h.ab]&&Math.abs(Date.parse(e.start_time)-Date.parse(g.t))<864e5);if(!e)continue;
+setLines(g,BOOKS.map(b=>{const q=e.markets?.[b]?.event?.spread||[],h=q.find(x=>x.side=='home'),a=q.find(x=>x.side=='away');return h&&a&&!h.is_live&&[h.value,h.odds,a.odds]}).filter(b=>b&&Number.isFinite(b[0])&&b[0]*2%1==0&&Math.abs(b[1])>=100&&Math.abs(b[2])>=100),Date.now())}}))}
+let polling=0;
+async function poll(){if(document.hidden||polling)return;polling=1;pollNews();if(Date.now()-drawn>3e4)draw();await Promise.allSettled([pollPm(),pollScores(),pollKx(),pollBooks()]);polling=0;for(const g of D.games)if(!shutAt(g))W[g.id]={...N};if(closing().length)pi.state.change(keepKick);keepFinals(D.games,P,g=>N.sc[g.id],pi.state);draw()}
+
+/** @type {[string,string,(g:Game)=>unknown][]} */const T=[['card','My picks',g=>myPick(g)],['all','All',()=>1],['nfl','NFL',g=>g.lg=='NFL'],['cfb','College',g=>g.lg=='CFB'],['best','Edges',g=>edgeOf(g).x>0],['pm','Markets',g=>M.g[g.id]],['live','Live',g=>spot(g).p!=1],['lean','Leans',g=>g.card],['review','Review',()=>0],['watch','Watch',()=>0],['how','What works',()=>0]];
+// The three places, and what each one holds. The first view in a place is the one it opens on.
+const PLACES=[['card','My picks',['card','review']],['find','Games',['all','nfl','cfb','live','best','lean','pm','how']],['watch','Watch',['watch']]];
+const SLUG={best:'edges',all:'all',nfl:'nfl',cfb:'college',pm:'markets',how:'what-works',live:'live',lean:'leans',review:'review'};
+const placeOf=v=>PLACES.find(p=>p[2].includes(v)),views=p=>p[2].filter(v=>v!='nfl'&&v!='cfb'||D.games.some(T.find(t=>t[0]==v)[2]));
+const openOn=p=>p[2][0];
+const line=(g,s)=>sg(contestNumber(g,s)),ml=n=>n>0?'+'+n:minus(n);
+function wx(g){if(g.roof=='dome')return['Indoors',0];if(g.roof=='roof')return['Retractable roof',0];const w=g.wx;const a=[w.t+'°F'];let b=0;if(w.g>=25){a.push('gusts '+w.g+' mph');b=1}else a.push('wind '+w.w+' mph');if(w.pp>=30)a.push(w.pp+'% rain');if(w.pp>=50)b=1;return[a.join(', '),b]}
+const last=t=>t.last.map(x=>{const r=x.pf>x.pa?'W':x.pf<x.pa?'L':'T';return `${r} ${x.pf}-${x.pa} ${x.ha=='home'?'vs':'at'} ${E(x.op)} (${sg(x.sp)}, ${x.r=='W'?'covered':x.r=='L'?'missed':'push'})`}).join('; ');
+const by=(g,m)=>m==0?'even':(m>0?g.h.ab:g.a.ab)+' by '+Math.abs(m);function pub(g){const p=g.pub;if(!p)return'No data';const h=p.t>=50;return `${h?g.h.ab:g.a.ab} ${h?p.t:100-p.t}% of bets<br>${h?p.m:100-p.m}% of money`}
+// Polymarket snapshot, used until live prices arrive and for games that have started. M.g[id]: k = priced at kickoff, v = dollars on the winner, h = [hours from base, away win x1000], c = [home spread, home cover x1000, dollars].
+const pc=n=>(n*100).toFixed(1)+'%',usd=n=>'$'+n.toLocaleString('en-US');
+const stampET=t=>new Date(t).toLocaleString('en-US',{...tz,weekday:'short',hour:'numeric',minute:'2-digit'});
+const focusTeam=g=>myPick(g)?.side||leanOf(g);
+const winOf=(g,t,p)=>(t==g.a.ab?p:1000-p)/1000;
+const rung=(g,x)=>{const r=M.g[g.id].c.find(r=>r[0]==x),y=X[g.id].c.find(r=>r[0]==x),v=y&&pre(g).pm[y[1]];return r&&y&&v!=null?[x,Math.round((y[2]?v:1-v)*1000),r[2]]:r};
+// Whole numbers can push, so use the half points either side and leave the push out.
+// At another number than Splash's, `n` for the home side, there may be no market, so no chance.
+function pmCover(g,t,n=g.cs){const at=x=>rung(g,x)?.[1];let h;if(n%1){h=at(n)/1000}else{const a=at(n-.5),b=1000-at(n+.5);h=a/(a+b)}return Number.isFinite(h)?t==g.h.ab?h:1-h:null}
+const pmDollars=g=>g.cs%1?rung(g,g.cs)[2]:rung(g,g.cs-.5)[2]+rung(g,g.cs+.5)[2];
+const bookCover=(g,t)=>t==g.side?g.p:1-g.p;
+const pmMove=(g,t)=>{const h=series(g);return winOf(g,t,h[h.length-1][1])-winOf(g,t,h[0][1])};
+const pmTime=x=>new Date((M.base+x*3600)*1000);
+function pmScale(g,t){const pts=series(g).map(x=>[x[0],winOf(g,t,x[1])]),v=pts.map(x=>x[1]),mid=(Math.min(...v)+Math.max(...v))/2,sp=Math.max(.2,Math.max(...v)-Math.min(...v)+.06),x0=pts[0][0],x1=pts[pts.length-1][0];
+return{pts,x:n=>(n-x0)/(x1-x0)*100,y:n=>(mid+sp/2-n)/sp*100,lo:mid-sp/2,hi:mid+sp/2,x0,x1}}
+const lum=h=>{const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const lab=h=>{const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4),l=Math.cbrt(.4122*r+.5363*g+.0515*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),s=Math.cbrt(.0883*r+.2817*g+.63*b);return[.2105*l+.7936*m-.0041*s,1.978*l-2.4286*m+.4506*s,.0259*l+.7828*m-.8087*s]};
+const gap=(a,b)=>Math.hypot(...lab(a).map((v,i)=>v-lab(b)[i]));
+const ink=h=>con(h,'ffffff')>=4.5||con(h,'ffffff')>con(h,'000000')?'fff':'000000';
+// A mark on the card has to stand out from the surface, and from the other team's mark beside it.
+const mark=(ab,sf,not)=>[...C[ab],sf=='ffffff'?'565c63':'a3a9b0'].find(h=>con(h,sf)>=(not?1.9:2.6)&&(!not||gap(h,not)>.17))||(sf=='ffffff'?'9aa0a6':'70767c');
+const tone=(ab,vs)=>{const m=sf=>mark(ab,sf,vs&&mark(vs,sf));return`--c:#${C[ab][0]};--k:#${ink(C[ab][0])};--c2:light-dark(#${m('ffffff')},#${m('1b1d1f')})`};
+const team=(g,t)=>t==g.h.ab?g.h:g.a,opp=(g,t)=>t==g.h.ab?g.a:g.h,where=(g,t)=>(t==g.h.ab?'vs ':'at ')+opp(g,t).nm;
+const lost=new Set;
+const disc=t=>`<span class="disc" data-ab="${t.ab}">${lost.has(t.ab)?t.ab:`<img alt="" src="${E(t.logo)}" loading="lazy">`}</span>`;
+const short=t=>new Date(t).toLocaleDateString('en-US',{...tz,weekday:'short'})+' '+tm(t).replace(' ET','').replace(':00','');
+const winNow=(g,t)=>winOf(g,t,series(g).at(-1)[1]);
+
+// Shared cover scale for every two-dot track: 44% to 60%.
+const cx=p=>Math.max(0,Math.min(100,(p-.44)/.16*100));
+const track=(p,b,k)=>{const a=[p,k??p],lo=cx(Math.min(...a));return `<div class="tk" aria-hidden="true"><s style="left:${lo}%;width:${cx(Math.max(...a))-lo}%"></s><u style="left:${cx(.5)}%"></u><i class="b" style="left:${cx(b)}%"></i>${k==null?'':`<i class="k" style="left:${cx(k)}%"></i>`}<i class="p" style="left:${cx(p)}%"></i></div>`};
+const reading=(t,p,x=p[0])=>`${t} ${pc(p[1])} to win, ${pmTime(x).toLocaleString('en-US',{...tz,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} ET`;
+function pmChart(g,t){const s=pmScale(g,t);let d='';s.pts.forEach((p,i)=>d+=(i?'L':'M')+s.x(p[0]).toFixed(2)+' '+s.y(p[1]).toFixed(2));
+let grid='';for(let v=Math.ceil(s.lo*10-1e-9)/10;v<=s.hi+1e-9;v+=.1)grid+=`<hr class="${Math.abs(v-.5)<.01?'half':''}" style="top:${s.y(v)}%"><i class="yl" style="top:${s.y(v)}%">${Math.round(v*100)}%</i>`;
+const e=s.pts.at(-1),day=x=>pmTime(x).toLocaleDateString('en-US',{...tz,weekday:'short',month:'short',day:'numeric'});
+return `<div class="ch" data-ch="${g.id}" data-t="${t}" tabindex="0" role="slider" aria-label="${t} chance to win on Polymarket, past week" aria-valuemin="0" aria-valuemax="${s.pts.length-1}" aria-valuenow="${s.pts.length-1}" aria-valuetext="${reading(t,e)}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${d}V100H0Z"/><path class="l" d="${d}"/></svg>${grid}<i class="dot" style="left:100%;top:${s.y(e[1])}%"></i><i class="xl" style="left:0">${day(s.x0)}</i><i class="xl" style="right:0">${M.g[g.id].k?'Kickoff':live(g)?'Now':day(s.x1)}</i></div>`}
+function pmRungs(g,t){const home=t==g.h.ab,c=M.g[g.id].c.map(r=>rung(g,r[0])).map(r=>[home?r[0]:-r[0],home?r[1]/1000:1-r[1]/1000,r[0]==g.cs]);if(!(g.cs%1))c.push([home?g.cs:-g.cs,pmCover(g,t),true]);c.sort((a,b)=>a[0]-b[0]);
+return `<div class="rg">${c.map(r=>`<p class="${r[2]?'on':''}"><b>${pc(r[1])}</b><i style="height:${Math.round(r[1]*130)}px"></i><span>${sg(r[0])}</span></p>`).join('')}</div>`}
+function pmEvidence(g,t){const lean=(x,k)=>x>=k?['For','']:x<=-k?['Against','no']:['Even','eh'],row=(n,trust,val,l)=>`<div class="ev"><span><b>${n}</b><small>${trust}</small></span><div class="vl">${val}</div><span class="tag ${l[1]}">${l[0]}</span></div>`;
+const bk=bookCover(g,t),pm=pmCover(g,t),kx=preKx(g,t),mm=edge(g,t,g.mod.avg),fp=fpiEdge(g,t),n=g.picks.filter(p=>p.p==t).length,o=g.picks.filter(p=>p.p==opp(g,t).ab).length;
+const when=t=>t&&', '+t,pts=x=>Math.abs(x)<.05?'Right on your number':`${Math.abs(x).toFixed(1)} points ${x>0?'better':'worse'} than your number`;
+let h=row('Sportsbooks','Best guide',pc(bk)+' to cover'+when(bookAt(g)),lean(bk-.5,.0101))+row('Polymarket','One more book',pc(pm)+' to cover'+when(pmAge(g)),lean(pm-.5,.0101))+(kx==null?'':row('Kalshi','One more book',pc(kx)+' to cover'+when(kxAge(g)),lean(kx-.5,.0101)))+row('Models','No edge in testing',pts(mm),lean(mm,1))+row('FPI','No edge in testing',pts(fp),lean(fp,1));
+if(g.picks.length)h+=row('ESPN writers','Untested',`${n} of ${g.picks.length} on ${t}`,lean(n-o,1));
+if(g.pub){const home=t==g.h.ab;h+=row('Public','Untested',`${home?g.pub.t:100-g.pub.t}% of bets, ${home?g.pub.m:100-g.pub.m}% of money`,['Context','eh'])}return h}
+const edge=(g,t,m)=>(t==g.h.ab?1:-1)*(m+g.cs),fpiEdge=(g,t)=>g.fpi[2]==t?g.fpi[3]:g.fpi[2]=='Push'?0:-g.fpi[3];
+function pmKey(g,t){for(const k of[3,7])for(const s of[1,-1]){const a=rung(g,s*k-.5),b=rung(g,s*k+.5);if(a&&b){const d=(b[1]-a[1])/10;return `<p>A final margin of exactly ${k} matters here. Going from ${sg(t==g.h.ab?a[0]:-a[0])} to ${sg(t==g.h.ab?b[0]:-b[0])} moves ${t}'s chance to cover by ${d.toFixed(1)} points.</p>`}}return''}
+const live=g=>fresh(N.pmAt)&&!shutAt(g),preKx=(g,t,n=g.cs)=>flip(g,t,kxHome(g,pre(g).kx,n));
+const against=g=>{const p=myPick(g);return!!p&&p.side!=leanOf(g)};
+const whose=g=>myPick(g)?'your pick':"the board's lean";
+function pmPanel(g){const m=M.g[g.id],t=focusTeam(g),nm=team(g,t).nm,v=series(g).map(x=>winOf(g,t,x[1])),mv=pmMove(g,t)*100,d=pmDollars(g),key=pmKey(g,t);
+return `<div class="pm" style="${tone(t)}"><p class="mu">Shown for ${E(nm)} ${line(g,t)}, ${whose(g)}. ${live(g)?'Prices are live.':`Prices are from ${pre(g).pmAt?at(pre(g).pmAt):m.k?'kickoff':stampET(M.stamp)+' ET'}.`}</p>
+<div><h3>Chance to win, past week</h3><p class="mu" data-rd="${g.id}">${E(nm)} ${Math.abs(mv)<.05?'is unchanged at':(mv>0?'rose':'fell')+' from '+pc(v[0])+' to'} ${pc(v.at(-1))}. High ${pc(Math.max(...v))}, low ${pc(Math.min(...v))}.</p>${pmChart(g,t)}</div>
+<div><h3>Chance to cover at each spread</h3><p class="mu">Your number is in color.${g.cs%1?'':' It can push, so its figure leaves pushes out.'}${m.k?'':` By ${stampET(M.stamp)} ET, ${usd(d)} had traded at this number and ${usd(m.v)} on the winner.${d<1000?' That is thin, so trust the sportsbooks more.':''}`}</p>${pmRungs(g,t)}</div>
+${key?`<div class="full"><h3>What the key number is worth</h3>${key}</div>`:''}
+<div class="full"><h3>For and against ${E(nm)} ${line(g,t)}</h3><p class="mu" style="margin-bottom:10px">An even-money bet breaks even at 50%.</p><div class="evs">${pmEvidence(g,t)}</div></div></div>`}
+
+// Polymarket tab
+let by2='cover';
+const spark=(g,t)=>{const p=series(g).map(x=>[x[0],winOf(g,t,x[1])]),v=p.map(x=>x[1]),lo=Math.min(...v),sp=Math.max(.08,Math.max(...v)-lo),x0=p[0][0],w=p.at(-1)[0]-x0;return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${p.map((q,i)=>(i?'L':'M')+((q[0]-x0)/w*100).toFixed(1)+' '+(100-(q[1]-lo)/sp*100).toFixed(1)).join('')}"/></svg>`};
+const moved=m=>Math.abs(m)<.05?'no change':(m>0?'up ':'down ')+Math.abs(m).toFixed(1);
+function pmTable(){const L=D.games.filter(g=>!shutAt(g)).map(g=>{const t=focusTeam(g),k=kxCover(g,t);return{g,t,k,d:k==null?0:Math.abs(k-pmCover(g,t)),c:pmCover(g,t),b:bookCover(g,t),w:winNow(g,t),m:pmMove(g,t)*100}});
+if(!L.length)return'<p class="mu">Every game has closed.</p>';const top=(f,R=L)=>[...R].sort((a,b)=>f(b)-f(a))[0],thick=L.filter(r=>pmDollars(r.g)>=1000),a=top(r=>r.c,thick.length?thick:L),both=L.filter(r=>r.k!=null),b=both.length?top(r=>r.d,both):null,c=top(r=>Math.abs(r.m));
+const tile=(id,r,big,tx)=>`<button data-d="${id}-${r.g.id}" data-go="${r.g.id}" style="${tone(r.t)}">${disc(team(r.g,r.t))}<span><span class="wide">${big}</span>${tx}</span></button>`;
+// Gap is between the two exchanges. The sportsbooks are the thing both are judged against.
+const wide=r=>r.k==null?-1:r.d;L.sort({cover:(x,y)=>y.c-x.c,gap:(x,y)=>wide(y)-wide(x),move:(x,y)=>Math.abs(y.m)-Math.abs(x.m),time:(x,y)=>Date.parse(x.g.t)-Date.parse(y.g.t)}[by2]);
+const n=r=>E(team(r.g,r.t).nm)+' '+line(r.g,r.t);
+return `<div class="lead">${tile('best',a,pc(a.c),`${n(a)} has the best cover price on Polymarket${thick.length?' with at least $1,000 behind it':`, but only ${usd(pmDollars(a.g))} is behind it`}.`)}${b?tile('split',b,Math.abs(parseFloat(pc(b.c))-parseFloat(pc(b.k))).toFixed(1)+' pts',`${n(b)} splits the exchanges most. Polymarket says ${pc(b.c)}, Kalshi ${pc(b.k)}.`):''}${tile('moved',c,(c.m>0?'+':'−')+Math.abs(c.m).toFixed(1)+' pts',`${E(team(c.g,c.t).nm)} moved most this week, now ${pc(c.w)} to win.`)}</div>
+<div class="bar2"><p class="key"><span><i class="p"></i>Polymarket, ${fresh(N.pmAt)?'live':stampET(N.pmAt||M.stamp)}</span><span><i class="k"></i>Kalshi, ${!both.length?'no prices':fresh(N.kxAt)?'live':stampET(N.kxAt||KX_AT)}</span><span><i class="b"></i>Sportsbooks, ${booksNow()}</span><span class="mu">Chance to cover your number</span></p><div class="seg" role="group" aria-label="Sort games">${[['cover','Cover'],['gap','Gap'],['move','Move'],['time','Kickoff']].map(s=>`<button data-by="${s[0]}" aria-pressed="${by2==s[0]}">${s[1]}</button>`).join('')}</div></div>
+<div class="rows"><div class="ax" aria-hidden="true"><span></span><div class="axl tkc">${[.45,.5,.55,.6].map(v=>`<span style="left:${cx(v)}%${v==.6?';transform:translateX(-100%)':''}">${Math.round(v*100)}%</span>`).join('')}</div><span class="r">Polymarket</span><span class="r">Kalshi</span><span class="r">Books</span><span class="win">To win, past week</span></div><ul>${L.map(r=>`<li data-d="row-${r.g.id}"><button data-go="${r.g.id}" style="${tone(r.t)}"><span class="who">${disc(team(r.g,r.t))}<span>${n(r)}<small>${E(where(r.g,r.t))}</small></span></span><span class="tkc">${track(r.c,r.b,r.k)}</span><span class="r"><span class="vh">Polymarket </span><b class="v">${pc(r.c)}</b></span><span class="r"><span class="vh">Kalshi </span><b class="v">${r.k==null?'None':pc(r.k)}</b></span><span class="r"><span class="vh">Books </span>${pc(r.b)}</span><span class="win">${spark(r.g,r.t)}<span>${pc(r.w)} to win<small>${moved(r.m)}<span class="vh"> this week</span></small></span></span></button></li>`).join('')}</ul></div>
+<p class="mu sm" style="margin-top:14px;max-width:50ch">Games that haven't started. Each row uses your pick if you made one, or the board's lean. Gap is Polymarket against Kalshi. Tap a game for its chart.</p>`}
+// Read the chart at one of its points, by pointer or with the arrow keys.
+const chartOf=c=>{const g=D.games.find(g=>g.id==c.dataset.ch);return{g,s:pmScale(g,c.dataset.t)}};
+function probe(c,g,s,i,x){const p=s.pts[i],dot=c.querySelector('.dot'),tx=reading(c.dataset.t,p,x);dot.style.left=s.x(p[0])+'%';dot.style.top=s.y(p[1])+'%';
+c.setAttribute('aria-valuemax',s.pts.length-1);c.setAttribute('aria-valuenow',i);c.setAttribute('aria-valuetext',tx);$(`[data-rd="${g.id}"]`).textContent=tx}
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.ch');if(!c)return;const{g,s}=chartOf(c),b=c.getBoundingClientRect(),x=Math.max(s.x0,Math.min(s.x1,s.x0+(e.clientX-b.left)/b.width*(s.x1-s.x0)));probe(c,g,s,Math.max(0,s.pts.findLastIndex(q=>q[0]<=x)),x)});
+document.addEventListener('keydown',e=>{const c=e.target;if(!c.matches?.('.ch')||e.altKey||e.ctrlKey||e.metaKey)return;const{g,s}=chartOf(c),n=s.pts.length-1,i=+c.getAttribute('aria-valuenow'),to={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:n}[e.key];if(to==null)return;
+e.preventDefault();probe(c,g,s,Math.max(0,Math.min(n,to)))});
+
+// A logo that won't load falls back to the abbreviation.
+document.addEventListener('error',e=>{const d=e.target.closest?.('.disc');if(d)lost.add(d.dataset.ab),d.textContent=d.dataset.ab},true);
+
+// One game
+const lane=(n,x)=>Parts.gap({label:n,points:x});
+// The sentence a game opens with: how the contest number compares with the market's.
+const gapWords=x=>{const n=Math.abs(x);return n<.05?'Same number as the market':`${n==.5?'Half a point':n==1?'1 point':n+' points'} ${x>0?'better':'worse'} than the market`};
+function gapLine(g){const t=focusTeam(g),num=numberOn(g,t),x=num-(t==g.h.ab?g.mk:-g.mk);
+return `<p class="gap"><b>${gapWords(x)}</b> <span class="mu">${E(team(g,t).nm)} ${sg(num)}, market ${sg(t==g.h.ab?g.mk:-g.mk)}${num==contestNumber(g,t)?'':`. Splash has moved to ${line(g,t)}, and the chances here use that`}</span></p>`}
+const lanes=(g,L)=>L.map(x=>lane(...x)).join('')+'<div class="lane lx" aria-hidden="true"><span></span><div class="tr"><span>Worse</span><span>Your number</span><span>Better</span></div><span>points</span></div>';
+const modelLanes=g=>{const t=focusTeam(g);return `<div class="ml" style="${tone(t)}"><p class="mu">${E(team(g,t).nm)} ${line(g,t)} against the models. They had no edge in testing.</p>${lanes(g,[['Models',edge(g,t,g.mod.avg)],['Top five',edge(g,t,g.mod.top)],['FPI',fpiEdge(g,t)]])}</div>`};
+// What the sportsbooks and both exchanges give a side to cover your number, each with when it's from.
+const prices=(g,t)=>[['Sportsbooks',bookCover(g,t),bookAt(g)],['Polymarket',pmCover(g,t),pmAge(g)],['Kalshi',preKx(g,t),kxAge(g)]].filter(x=>x[0]!='Kalshi'||x[1]!=null).map(([source,chance,age])=>Parts.price({source,chance,age})).join('');
+function read(g){const t=focusTeam(g);
+return `<div style="${tone(t)}"><div class="cov"><h3>${E(team(g,t).nm)} ${line(g,t)} to cover</h3>${prices(g,t)}</div>
+${against(g)?`<p class="mu sm" style="margin:-4px 0 12px">You're against the board. It leans ${E(team(g,leanOf(g)).nm)} ${line(g,leanOf(g))}, ${pc(bookCover(g,leanOf(g)))} to cover at the books.</p>`:''}${lanes(g,[['Market',edge(g,t,-g.mk)]])}</div>`}
+// A game under way or finished: score, whether the side is covering, and what both exchanges say now.
+// What both exchanges say a side's chance to cover is right now. `n` is the number, for the home side.
+function coverNow(g,t,n){const L=[['Polymarket',fresh(N.pmAt)?nowCover(g,t,n):null],['Kalshi',RELAY&&fresh(N.kxAt)?kxCover(g,t,n):null]].filter(x=>x[1]!=null);
+return L.length?`Chance to cover now: ${L.map(([s,v])=>`${s} <b class="v">${pc(v)}</b>`).join(', ')}`:''}
+function playing(g,st,split){const t=focusTeam(g),mine=entry(g);
+if(!st)return `<div>${split}<p class="mu sm" style="margin-top:12px">Picks closed at kickoff. The score shows here once it is reported.</p></div>`;
+return `<div style="${tone(t)}"><p class="score wide v"><span>${st.a}<small>${g.a.ab}</small></span><span>${st.h}<small>${g.h.ab}</small></span></p><p class="cush"><b class="${st.m>0?'yes':st.m<0?'no':''}">${st.word}</b> ${E(team(g,t).nm)} ${mine?sg(mine.number):line(g,t)}, ${whose(g)}</p>${st.state=='old'?'<p class="mu sm nowp">No score update since then. This catches up by itself when the feed does.</p>':''}${st.end?'':`<p class="nowp">${coverNow(g,t,mine?homeNumber(g,mine):g.cs)}</p>${split}`}</div>`}
+const openGames=new Set,openProof=new Set,when2=t=>t&&', '+t;
+const points=n=>n==.5?'half a point':n==1?'1 point':n+' points';
+// The side your number favors and by how much. A line more than a day old, or a game that has started, has no edge.
+const lineTime=g=>g.bt||Date.parse(D.stamp),old=g=>Date.now()-lineTime(g)>864e5;
+const edgeOf=g=>{const x=g.cs-g.mk;return shutAt(g)||old(g)?{t:focusTeam(g),x:0}:{t:x<0?g.a.ab:g.h.ab,x:Math.abs(x)}};
+// What moves of this size did in the What works test, by league.
+const MOVED={NFL:[['1 to 2.5 points','1023-827','55.3%'],['3 points or more','377-244','60.7%']],CFB:[['1 to 2.5 points','3218-2715','54.2%'],['3 points or more','1236-884','58.3%']]};
+const LANDS={NFL:{3:'9.0%',7:'6.7%'},CFB:{3:'7.2%',7:'7.3%'}};
+function proof(g){const {t,x}=edgeOf(g);if(x<1)return'';const [size,rec,pct]=MOVED[g.lg][x>=3?1:0],lg=g.lg=='NFL'?'NFL':'college',on=openProof.has(g.id);
+const a=Math.min(Math.abs(g.cs),Math.abs(g.mk)),b=Math.max(Math.abs(g.cs),Math.abs(g.mk)),keys=g.cs*g.mk>0?[3,7].filter(k=>a<=k&&k<=b):[];
+return `<button class="edgeb" data-proof="${g.id}" aria-expanded="${on}">${x==1?'A full point':points(x)} past your number on ${t} ${line(g,t)}</button>${on?`<div class="why" data-d="${g.id}-why"><p>When ${lg=='NFL'?'an':'a'} ${lg} line moved ${size} from the opener, the side it moved toward went ${rec} against the spread at the opening number, ${pct}.${keys.map(k=>` This move also touches ${k}. With a spread near ${k}, ${lg} favorites won by exactly ${k} in ${LANDS[g.lg][k]} of games.`).join('')} The test used opening lines, not contest lines.</p><button data-f="how">See the full test</button></div>`:''}`}
+// A game nobody has scored for five hours after kickoff is taken as over.
+const over=g=>{const s=scoreOf(g);return shutAt(g)&&!!(g.off||s?.end||(!s||stale(s))&&Date.now()-Date.parse(g.t)>18e6)};
+// 0 playing, 1 still to come, 2 finished. One of your picks is only finished once there's a final, because its units are live until then.
+const phase=g=>!shutAt(g)?1:g.off||scoreOf(g)?.end||over(g)&&!entry(g)?2:0;
+// Where a game sits in a list: playing, then upcoming by kickoff, then finished with the latest on top.
+// Among the ones playing, the picks you have in come first, closest to flipping on top. At the same margin, the one with less time left leads.
+const entry=g=>myPick(g);
+const timeLeft=s=>{const q=+(/^Q([1-4])$/.exec(s.p)?.[1]||0),[m,x]=(s.c||'').split(':').map(Number);return q?(4-q)*15+(m||0)+(x||0)/60:s.p=='HT'?30:0};
+let touching=false;const spots=new Map; // nothing changes places while you're touching the list
+function spot(g){if(touching&&spots.has(g.id))return spots.get(g.id);
+const p=phase(g),mine=p==0?entry(g):null,s=mine&&standing(g,mine.side,mine.number),t=+new Date(g.t);
+const x={p,mine:!!mine,at:[p,mine?0:1,mine?s?.m==null?99:Math.abs(s.m):0,s?timeLeft(s):0,p==2?-t:t]};spots.set(g.id,x);return x}
+const bySpot=(a,b)=>{const x=spot(a).at,y=spot(b).at,i=x.findIndex((v,i)=>v!=y[i]);return i<0?0:x[i]-y[i]};
+// When a game's note, injuries, public betting, weather and models were last gathered. `at` is set when they're refreshed after the week was put together.
+const noteTime=g=>Date.parse(g.at||D.stamp);
+function card(g){const w=wx(g),shut=shutAt(g),pk=myPick(g)?.side,m=M.g[g.id],now=shut&&fresh(N.pmAt)?nowWin(g,g.a.ab):null,mine=entry(g),st=shut&&standing(g,focusTeam(g),mine?.number),off=g.off&&OFF[g.off],pw=now??winNow(g,g.a.ab);
+const num=t=>mine?.side==t?sg(mine.number):line(g,t); // yours is the number you took
+const side=(t,o)=>`<button class="side" style="${tone(t.ab,o)}" data-g="${g.id}" data-s="${t.ab}" aria-pressed="${pk==t.ab}" ${shut?'disabled':''} aria-label="${E(t.nm)} ${num(t.ab)} ${E(where(g,t.ab))}${leanOf(g)==t.ab?", the board's lean":''}">${disc(t)}<span class="nm"><span class="fu">${E(t.nm)}</span><span class="ab" aria-hidden="true">${t.ab}</span><small>${t.su}, ATS ${t.all.replace(/-0$/,'')}</small></span><span class="wide">${num(t.ab)}</span></button>`;
+const split=`<div class="split"><p><b class="v">${g.a.ab} ${pc(pw)}</b><span class="mu">${shut&&now==null?'To win, before kickoff':'To win'+(!shut&&pmAge(g)?', '+pmAge(g):'')}</span><b class="v">${pc(1-pw)} ${g.h.ab}</b></p><div class="bar" aria-hidden="true"><i style="${tone(g.a.ab,g.h.ab)};flex:${pw}"></i><i style="${tone(g.h.ab)};flex:${1-pw}"></i></div></div>`;
+const ms=focusTeam(g),p=pub(g).replace('<br>',', '),meta=`<div class="meta"><span>Market <b>${ms} ${sg(ms==g.h.ab?g.mk:-g.mk)}</b>, ${bookAt(g)||'live'}${g.rng[0]!=g.rng[1]?`, books ${(ms==g.h.ab?g.rng:[-g.rng[1],-g.rng[0]]).map(sg).join(' to ')}`:''}</span><span>Public <b>${p}</b></span><span>Weather <b class="${w[1]?'warn':''}">${w[0]}</b></span><span>Note, public and weather from ${stampET(noteTime(g))}</span></div>`;
+const cp=g.card?`Lean: ${leanOf(g)} ${line(g,leanOf(g))}, ${g.card.u} unit${g.card.u>1?'s':''}`:'';
+const ft=focusTeam(g),on=openGames.has(g.id),e=f=='best'?edgeOf(g):null,who=pk?'Your ':'Lean ';
+const left=shut?off?`<b>${off}</b>`:st?`<b class="v">${clock(st)}</b>${pk?'':` <span class="v">${st.a}\u2011${st.h}</span>`}`:`<b>${tm(g.t)}</b> closed`:`<b>${f=='best'?short(g.t):tm(g.t).replace(' ET','')}</b>`;
+const done=f!='best'&&spot(g).p==2,line1=done&&!on; // a finished game is one line until you open it
+const right=off&&!(pk&&!line1)?`${pk?`${who}${ft} ${mine?sg(mine.number):line(g,ft)} `:''}<b>${off}</b>`:shut&&pk&&!line1?'Your pick':shut?st?st.state=='old'?`<b>${st.word}</b>`:`${who}${line1?`${ft} ${mine?sg(mine.number):line(g,ft)} <b>${ENDED[st.state]}</b>`:`${ft} <b>${st.word}</b>`}`:line1?'No score':'':e?.x>0?`<b>${e.t} ${points(e.x)}</b> of edge`:`${who}${ft} <b>${pc(bookCover(g,ft))}</b>${against(g)?`, board leans ${leanOf(g)}`:' to cover'}<span class="age">${when2(bookAt(g))}</span>`;
+// Once a game kicks off there is nothing left to choose, so a side you took stands alone.
+const own=shut&&pk?Parts.tile({small:true,name:team(g,pk).nm,number:num(pk),note:where(g,pk)+(st&&!off?`, ${g.a.ab} ${st.a}, ${g.h.ab} ${st.h}`:''),units:myPick(g).units,tone:tone(pk),logo:disc(team(g,pk)),result:resultMark(g,st)}):'';
+const row=`<button class="row" data-open="${g.id}" aria-expanded="${on}" aria-label="${E(g.a.nm)} at ${E(g.h.nm)}${off?', '+off.toLowerCase():st?`, ${st.a} to ${st.h}, ${st.state=='old'?'':ft+' '}${st.word}`:''}, details"><span>${line1?`<b class="v">${st&&!off?`${g.a.ab} ${st.a}, ${g.h.ab} ${st.h}`:`${g.a.ab} at ${g.h.ab}`}</b>`:left}</span>${cp&&!on&&!done?`<span class="tg">${cp}</span>`:''}<span class="rt">${right}</span></button>`;
+const head=`<article class="${shut?'shut':''}${line1?' line1':''}" id="g${g.id}" tabindex="-1" aria-label="${E(g.a.nm)} at ${E(g.h.nm)}">${row}${line1?'':(own||`<div class="two">${side(g.a,g.h.ab)}${side(g.h)}</div>`)+proof(g)}`;
+if(!on)return head+'</article>';
+return head+`<div class="body" data-d="${g.id}-body"><div class="top"><span><b>${tm(g.t)}</b>, ${E(g.bowl||g.ven)}${off?`, <b>${off}</b>`:shut?st?`, <b class="v">${clock(st)}</b>`:', closed':''}</span><span>${cp?`<b>${cp}</b>`:''}${booksTurned(g)&&`${cp?', b':'B'}ooks like ${booksTurned(g)} now`} <button class="cl" data-copy="${g.id}">Copy link</button></span></div>
+${shut?'':gapLine(g)}${off?`<p class="mu">${off}, so any pick on it is void. It isn't a win or a loss, and the units stay used.</p>`:shut?playing(g,st,split)+kickLine(g):`<div class="gm"><div>${split}</div>${read(g)}</div>`}
+${shut?'':`<p class="note">${E(g.note)}</p>${meta}`}${gameNews(g)}${shut?`<details data-d="${g.id}-was"><summary>How it looked before kickoff</summary><div style="padding-bottom:18px">${gapLine(g)}${read(g)}<p class="note">${E(g.note)}</p>${meta}</div></details>`:''}<details data-d="${g.id}-pm"><summary>Polymarket, for and against</summary>${pmPanel(g)}</details><details data-d="${g.id}"><summary>Injuries, models, form and calls</summary><p class="mu" style="margin-bottom:14px">Everything here is from ${stampET(noteTime(g))}.</p>${modelLanes(g)}<dl>
+<dt>Injuries</dt><dd>${E(g.inj)}</dd>
+<dt>DraftKings</dt><dd>${g.a.ab} ${sg(-g.ms)} (${ml(g.ao)}), ${g.h.ab} ${sg(g.ms)} (${ml(g.ho)}). Total ${g.tot}. Moneyline ${g.a.ab} ${ml(g.aml)}, ${g.h.ab} ${ml(g.hml)}. ${g.open?`First posted at ${g.h.ab} ${g.open}.`:''}</dd>
+<dt>Models</dt><dd>Average ${by(g,g.mod.avg)}, top five ${by(g,g.mod.top)}. ${g.mod.tv.map(x=>x[0]+': '+by(g,x[1])).join('. ')}.${g.mod.nf!=null?` nfelo: ${by(g,g.mod.nf)}.`:''} The full group typically differs by ${g.mod.sd} points.</dd>
+<dt>FPI</dt><dd>${g.fpi[0]} by ${g.fpi[1]}, so ${g.fpi[2]} against your number by ${g.fpi[3]}</dd>
+<dt>ESPN writers</dt><dd>${g.picks.map(p=>`${p.w}: ${p.s} (${p.p})`).join('<br>')||'None listed'}</dd>
+${[g.a,g.h].map(t=>`<dt>${E(t.nm)}</dt><dd>ATS last five ${t.l5.replace(/-0$/,'')}. Average ${Math.abs(t.avg)} ${t.avg>=0?'better':'worse'} than the spread.<br>${last(t)}</dd>`).join('')}
+${g.wx?`<dt>Forecast</dt><dd>${E(g.ven)}, ${E(g.city)}. Open-Meteo: ${g.wx.t}°F, feels ${g.wx.fl}°, wind ${g.wx.w}, gusts ${g.wx.g}, ${g.wx.pp}% rain. ESPN: ${g.ew.t}°F, gusts ${g.ew.g}, ${g.ew.p}% rain.</dd>`:`<dt>Venue</dt><dd>${E(g.ven)}, ${E(g.city)}</dd>`}</dl></details></div></article>`}
+
+// One tap turns the board's open leans into your picks. A side you already chose always stays.
+let took=null;
+function take(){const n=openLeans().length;if(n<2&&!took)return'';
+return `<div class="take">${n>1?`<button data-take="1">Add all ${n} open leans to my picks</button>`:''}<span role="status">${took?`Added ${took.length}.`:''}</span>${took?'<button class="undo" data-undo="1">Undo</button>':''}</div>`}
+const ENDED={won:'Won',lost:'Lost',push:'Push'};
+const resultMark=(g,s)=>Parts.result(s?{state:s.state,word:s.end&&!g.off?ENDED[s.state]:s.word,end:s.end}:{});
+// The board's own record, on its leans. Yours is on My picks.
+const boardRecord=()=>Rules.record(D.games.filter(g=>g.card).map(g=>({state:standing(g,leanOf(g))?.state,units:g.card.u})));
+function leans(){const L=D.games.filter(g=>g.card).sort((a,b)=>+shutAt(a)-+shutAt(b)||Date.parse(a.t)-Date.parse(b.t)),r=boardRecord();
+return `<p class="mu">Sides the board likes. They aren't your picks unless you take them.${r.won+r.lost+r.push?` So far the board is <b class="nw">${wlp(r)}</b>.`:''}</p>${take()}<ul class="sl lean">${L.map(leanLine).join('')}</ul>`}
+function leanLine(g){const t=leanOf(g),s=shutAt(g)&&standing(g,t),p=myPick(g),score=s&&!g.off;
+const note=[score?`${g.a.ab} ${s.a}, ${g.h.ab} ${s.h}${s.end?'':`, ${clock(s)}`}`:`${where(g,t)}, ${shutAt(g)&&!g.off?'started, no score yet':short(g.t)}`,shutAt(g)?'':`${pc(bookCover(g,t))} to cover`,booksTurned(g)&&`books like ${booksTurned(g)} now`,p&&(p.side==t?'your pick too':`you have ${p.side}`)].filter(Boolean).join(', ');
+return `<li class="li" data-d="l${g.id}" style="${tone(t)}"><button class="who2" data-jump="${g.id}">${disc(team(g,t))}<span class="tx"><b>${E(team(g,t).nm)} <span class="wide">${line(g,t)}</span></b><small>${E(note)}</small>${s?resultMark(g,s):''}</span><b class="un">${Parts.count(g.card.u)}</b></button></li>`}
+// When a figure is from: the sportsbook lines are fixed, and an exchange price only needs a time once it stops being live.
+const bookAt=g=>g.bt&&!shutAt(g)&&fresh(g.bt)?'':stampET(g.bt||D.stamp);
+// The oldest lines among the games still open, for places that speak for all of them.
+const booksAt=()=>D.games.filter(g=>!shutAt(g)).map(g=>g.bt||Date.parse(D.stamp)).sort((a,b)=>a-b)[0]??Date.parse(D.stamp);
+const booksNow=()=>fresh(booksAt())?'live':stampET(booksAt());
+const pmAge=g=>live(g)?'':pre(g).pmAt?stampET(pre(g).pmAt):M.g[g.id].k?'at kickoff':stampET(M.stamp);
+const kxAge=g=>{const t=pre(g).kxAt;return!shutAt(g)&&t&&fresh(t)?'':stampET(t||KX_AT)};
+const aged=(n,t)=>t?n+`<small>${t}</small>`:n;
+const at=t=>new Date(t).toLocaleTimeString('en-US',{...tz,hour:'numeric',minute:'2-digit'})+' ET';
+const feeds=()=>[['p','Polymarket',N.pmAt,M.stamp],['k','Kalshi',N.kxAt,KX_AT],['b','Sportsbooks',Math.max(0,...D.games.map(g=>g.bt||0)),D.stamp]].filter(x=>x[0]!='k'||onKalshi()).map(([c,n,t,s])=>`<span class="${t&&fresh(t)?'on':''}"><i class="${c}"></i>${n} ${t&&fresh(t)?'live':t?'as of '+at(t):'as of '+stampET(s)+' ET'}</span>`).join('');
+function next(){const at=g=>Date.parse(g.t),open=D.games.filter(g=>!shutAt(g)).sort((a,b)=>at(a)-at(b)),yours=open.filter(myPick),g=yours[0]||open[0];if(!g)return Parts.kickoff();const n=(yours.length?yours:open).filter(x=>x!=g&&x.t==g.t).length;
+return Parts.kickoff({minutes:Math.ceil((at(g)-Date.now())/6e4),says:`${yours.length?nameOf(g,myPick(g).side):`${E(g.a.nm)} at ${E(g.h.nm)}`}${n?` and ${n} more kick`:yours.length&&g.lg=='NFL'?' kick':' kicks'} off in`})}
+const moves=()=>`<p class="key" style="margin-top:16px"><span><i class="p"></i>NFL</span><span><i class="b"></i>College</span><span class="mu">Win rate, with 50% marked</span></p>${/** @type {[string,number,number][]} */([['Half a point',.52,.524],['1 to 2.5 points',.553,.542],['3 points or more',.607,.583]]).map(r=>{const x=v=>(v-.48)/.14*100;return `<div class="mv"><span>${r[0]}</span><div class="tk" aria-hidden="true"><s style="left:${x(Math.min(r[1],r[2]))}%;width:${Math.abs(x(r[1])-x(r[2]))}%"></s><u style="left:${x(.5)}%"></u><i class="b" style="left:${x(r[2])}%"></i><i class="p" style="left:${x(r[1])}%"></i></div><span class="sm">${pc(r[1])} and ${pc(r[2])}</span></div>`}).join('')}`;
+
+// Review: the week looked back on. Each pick is graded on the number it was made at.
+const SORTS=[['goodWon','Good number, won','Better than even at kickoff, and it covered.'],['goodLost','Good number, lost','Better than even at kickoff. Take these again.'],['lucky','Lucky','No better than even at kickoff, and it covered anyway.'],['wrong','Wrong','No better than even at kickoff, and it lost.']];
+const nameNum=x=>`${team(x.g,x.p.side).nm} ${sg(x.p.number)}`;
+/** @returns {Entry[]} */
+function entries(games=D.games,d=P,live=N.sc){return games.map(g=>{const p=readPick(d,g);if(!p)return;const s=shutAt(g)&&!g.off&&(live[g.id]?.end?live[g.id]:finalOf(d,g)||live[g.id]),stage=Rules.stage({started:shutAt(g),final:!!s&&!!s.end,off:!!g.off});
+if(g.off)return{g,p,stage,state:'void'};const k=kickOf(g,p,d);
+return{g,p,stage,s,k,...(s?Rules.grade({side:sideOf(g,p.side),number:p.number},{home:s.h,away:s.a,final:s.end}):{}),...(stage=='graded'?Rules.review(Rules.grade({side:sideOf(g,p.side),number:p.number},{home:s.h,away:s.a,final:true}).state,k?.p):{})}}).filter(Boolean)}
+// How far the result was from what kickoff expected. Ties go to the bigger margin.
+const shock=x=>(x.state=='won'?1-(x.k?.p??.5):x.k?.p??.5)+Math.abs(x.margin)/1e4;
+// Ways to start an answer, by how the pick went. The first line is for a pick with no kickoff price.
+const STARTS={won:['I got right that ','The number helped because '],lost:["I'd take it again because ","I'd pass next time because "],
+goodWon:['I liked it because ','The market was slow on ',"I'd look for this again when "],goodLost:["I'd take it again because ",'What beat me was ','The number was right, but '],lucky:['I saw ','The market missed ','I got away with '],wrong:['I should have noticed ',"I'd have passed if ",'What pulled me in was ']};
+// Puts a starter in the box, ready to finish. Your own words stay, and it goes on a new line after them. Nothing is saved until there's something of yours in it.
+function startAnswer(t){const a=$('#ans'),all=Object.values(STARTS).flat(),lines=a.value.trimEnd().split('\n'),bare=x=>all.some(s=>s.trim()==x.trim());
+if(bare(lines.at(-1)))lines.pop();const kept=lines.join('\n').trimEnd(),next=kept?kept+'\n'+t:t;if(next.length<=a.maxLength){a.value=next;if(kept)a.dispatchEvent(new Event('input',{bubbles:true}))}
+a.focus();a.setSelectionRange(a.value.length,a.value.length)}
+function ask(L){L=L.filter(x=>x.state!='push');const on=document.activeElement?.dataset.answer,x=L.find(x=>x.g.id==on)||L.find(x=>answer(x.g))||L.sort((a,b)=>shock(b)-shock(a))[0];if(!x)return'';const n=E(nameNum(x)),w=x.state=='won',by=Math.abs(x.margin);
+const q=x.outcome=='goodLost'?`${n} was ${pc(x.k.p)} at kickoff and missed by ${by}. Would you take that number again?`:x.outcome=='lucky'?`${n} was ${pc(x.k.p)} at kickoff and covered by ${by}. What did you see that the market didn't?`:x.outcome=='wrong'?`${n} was ${pc(x.k.p)} at kickoff and missed by ${by}. What would have kept you off it?`:x.outcome=='goodWon'?`${n} was ${pc(x.k.p)} at kickoff and covered by ${by}. What made you take it?`:`${n} ${w?'covered':'missed'} by ${by}. ${w?'What did you get right?':'Would you take that number again?'}`;
+return `<section class="ask" data-d="ask-${x.g.id}"><label for="ans">${q}</label><div class="sts" role="group" aria-label="Start your answer with">${STARTS[x.outcome||x.state].map(t=>`<button data-start="${E(t)}">${E(t.trim())}…</button>`).join('')}</div><textarea id="ans" data-answer="${x.g.id}" rows="3" maxlength="500">\n${E(answer(x.g))}</textarea><p class="mu sm">Saves as you type.</p></section>`}
+const answer=g=>typeof P['answer:'+g.id]=='string'?P['answer:'+g.id]:'';
+document.addEventListener('input',e=>{const i=e.target.dataset.answer;if(i)pi.state.change(d=>{if(e.target.value.trim())d['answer:'+i]=e.target.value;else delete d['answer:'+i]})});
+const rv=x=>{const{g,p,s}=x;
+const res=g.off?OFF[g.off]:x.stage=='graded'?ENDED[x.state]+(x.state=='push'?'':` by ${Math.abs(x.margin)}`):x.stage=='open'?'':s?stale(s)?'Score from '+at(s.at):STANDS[x.state](Math.abs(x.margin)):'No score yet';
+const fact=g.off?where(g,p.side):[x.stage=='open'?`${where(g,p.side)}, ${short(g.t)}`:s&&`${g.a.ab} ${s.a}, ${g.h.ab} ${s.h}`,x.k?`${pc(x.k.p)} at kickoff`:x.stage=='graded'&&(kickElse(g,p)!=null?`kickoff price was at ${sg(kickElse(g,p))}`:'no kickoff price')].filter(Boolean).join(' · ');
+return `<li data-d="rv-${g.id}">${Parts.tile({small:true,name:team(g,p.side).nm,number:sg(p.number),note:fact,units:p.units,tone:tone(p.side),logo:disc(team(g,p.side)),result:res&&Parts.result({state:g.off||s&&!stale(s)?x.state:'',word:res,end:x.stage=='graded'})})}${p.reason?`<p class="why2">${E(p.reason)}</p>`:''}</li>`};
+const group=(id,name,note,L)=>L.length?`<section class="rvs" data-d="rvs-${id}"><h2>${name} <small>${L.length}</small></h2><p class="mu">${note}</p><ul>${L.map(rv).join('')}</ul></section>`:'';
+function reviewWeek(){const A=entries(),voids=A.filter(x=>x.state=='void'),L=A.filter(x=>x.state!='void'),done=L.filter(x=>x.stage=='graded'),left=L.length-done.length,judged=done.filter(x=>x.good!=null),good=judged.filter(x=>x.good).length,blind=done.filter(x=>x.good==null&&x.state!='push'),sized=done.some(x=>x.p.units);
+const r=Rules.record(done.map(x=>({state:x.state,units:x.p.units}))),un=n=>`${n} unit${n==1?'':'s'}`;
+const miss=group('void','Void','Called off. No win or loss, and the units stay used.',voids);
+const wait=left?` ${left==1?'1 pick is':left+' picks are'} still to finish.`:'';
+if(!done.length)return `<div class="big1"><p>${L.length?`Nothing has finished yet.${wait}`:voids.length?`Nothing to grade. ${voids.length==1?'Your pick was':`All ${voids.length} picks were`} called off.`:'No picks this week.'}</p></div>${group('left','Still to finish','Graded when the game ends.',L)}${miss}`;
+const rec=`You went ${r.won}-${r.lost}${r.push?'-'+r.push:''}${done.some(x=>x.p.units)?` and won ${un(r.units)}`:''}.`,most=good*2>judged.length;
+const read=!judged.length?'With no kickoff prices, there is only the result to go on.':left||judged.length<3?'':most?r.won>r.lost?'Good numbers, and they got home.':r.won<r.lost?'Good numbers, bad bounces. Keep taking these.':'Good numbers, split results. Keep taking these.':r.won>r.lost?"You won without the best of it. Don't count on that every week.":'By kickoff the market was against at least half of these.';
+return `<div class="big1"><b class="wide">${judged.length?`${good} of ${judged.length}`:sized?un(r.units):`${r.won}-${r.lost}${r.push?'-'+r.push:''}`}</b><p>${judged.length?`${judged.length==1?'number was':'numbers were'} better than even at kickoff. `:sized?'won. ':'this week, with no sizes set. '}${judged.length?rec:sized?rec.replace(/ and won.*/,'.'):''} ${read}${wait}</p></div>
+${ask([...done])}${SORTS.map(([o,n,t])=>group(o,n,t,done.filter(x=>x.outcome==o))).join('')}${group('push','Push','Landed on the number. The units are used and earn nothing.',done.filter(x=>x.state=='push'))}${group('blind','No kickoff price',blind.some(x=>kickElse(x.g,x.p)!=null)?'The board saw no price at the number you ended up with, so only the result counts here.':"The board wasn't open near kickoff, so only the result counts here.",blind)}${group('left','Still to finish','Graded when the game ends.',L.filter(x=>x.stage!='graded'))}${miss}`}
+
+// The season: every week in weeks/index.json from the same season, added up. Earlier weeks load the first time you look.
+// Weeks from before the board are saved as splash-<season>: was:<week> is a list of {game, side, number, units, state}, copied from Splash.
+let span='week',past=null,pastBad=false,splash=null,before={};
+const oldWeeks=()=>Object.keys(before).filter(k=>/^was:\d+$/.test(k)&&Array.isArray(before[k])).map(k=>({id:k.slice(4),was:before[k].filter(p=>p&&typeof p=='object'&&['won','lost','push'].includes(p.state)&&isFinite(p.number)&&[1,2,3,5].includes(p.units))}))
+.filter(w=>!WEEKS.includes(w.id)&&w.was.length).sort((a,b)=>+a.id-+b.id).map(w=>({...w,title:'Week '+w.id,games:[],d:{},live:{},t:{L:w.was,you:w.was.map(p=>({state:p.state,units:p.units})),card:[],judged:0,good:0}}));
+const totals=(games,d,live)=>{const L=entries(games,d,live).filter(x=>x.stage=='graded'&&x.state!='void'),J=L.filter(x=>x.good!=null);
+const card=games.filter(g=>g.card&&!g.off).map(g=>{const s=shutAt(g)&&(live[g.id]?.end?live[g.id]:finalOf(d,g)),side=sideOf(g,leanOf(g));return{units:g.card.u,state:s?Rules.grade({side,number:Rules.numberFor(side,g.cs)},{home:s.h,away:s.a,final:true}).state:null}});
+return{L,you:L.map(x=>({state:x.state,units:x.p.units})),card,judged:J.length,good:J.filter(x=>x.good).length}};
+async function loadPast(){pastBad=false;if(!splash){splash=saved('splash-'+WEEK.season);splash.watch(d=>before=d)}try{const L=[];for(const id of WEEKS.filter(i=>i!=WEEK.id)){const w=await file(`weeks/${id}.json`);if(w.season==WEEK.season)L.push({id,w,state:saved(id),d:{}})}
+for(const x of L){x.state.watch(d=>x.d=d);const need=x.w.games.filter(g=>shutAt(g)&&!g.off&&(g.card||readPick(x.d,g))&&!finalOf(x.d,g)),got={};if(!need.length)continue;
+// A score that can't be had leaves its game out of the sums, and the page says how many.
+try{await askScores(need,x.w.markets,got)}catch{}keepFinals(x.w.games,x.d,g=>got[g.id],x.state)}past=L}catch{pastBad=true}draw()}
+const weeksNow=()=>[...oldWeeks(),...[...past.map(x=>({id:x.id,title:x.w.title,games:x.w.games,d:x.d,live:{}})),{id:WEEK.id,title:WEEK.title,games:D.games,d:P,live:N.sc}].sort((a,b)=>WEEKS.indexOf(a.id)-WEEKS.indexOf(b.id)).map(w=>({...w,t:totals(w.games,w.d,w.live)}))];
+const wlp=r=>`${r.won}-${r.lost}${r.push?'-'+r.push:''}`,units1=n=>`${n} unit${n==1?'':'s'}`;
+const bySize=L=>`<h2>By size</h2><table class="ssn" data-d="sizes"><thead><tr><th>Size</th><th>Record</th><th>Units won</th></tr></thead><tbody>${[1,2,3,5].map(u=>({u,y:Rules.record(L.filter(x=>x.units==u))})).filter(({y})=>y.won+y.lost+y.push).map(({u,y})=>`<tr><th>${units1(u)}</th><td>${wlp(y)}</td><td>${y.units} of ${u*(y.won+y.lost+y.push)}</td></tr>`).join('')}</tbody></table>`;
+function season(){if(pastBad)return'<div class="noload" role="alert"><p>The earlier weeks didn\u2019t load. Your picks are still saved.</p><button data-past="1">Try again</button></div>';if(!past)return'<p class="mu" role="status">Loading the season\u2026</p>';
+const W=weeksNow(),all=k=>W.flatMap(w=>w.t[k]),sum=k=>W.reduce((n,w)=>n+w.t[k],0),you=Rules.record(all('you')),board=Rules.record(all('card')),J=sum('judged'),G=sum('good'),n=all('L').length,sized=all('you').some(x=>x.units),old=W.filter(w=>w.was);
+const lost=W.reduce((n,w)=>n+w.games.filter(g=>(g.card||readPick(w.d,g))&&!g.off&&Date.parse(g.t)<Date.now()-432e5&&!w.live[g.id]?.end&&!finalOf(w.d,g)).length,0);
+const none=!n&&!W.some(w=>w.games.some(g=>readPick(w.d,g))),why=none&&noPicks[Sync.state];
+return `<div class="big1"><b class="wide">${n?wlp(you):none?'No picks here':'0-0'}</b><p>${why?why:n?`${sized?`You've won ${units1(you.units)}. `:''}${J?`${G} of ${J} numbers, ${pc(G/J)}, were better than even at kickoff.`:'No kickoff prices yet, so there is no second grade.'}`:'No finished picks yet.'} ${n<30&&!why?`${n} graded ${n==1?'pick is':'picks are'} too few to judge. Wait for 30.`:''}</p></div>
+<table class="ssn"><thead><tr><th></th><th>Record</th><th>Units</th><th>Good numbers</th></tr></thead><tbody><tr><th>You</th>${none?'<td colspan="3" class="mu">No picks here</td>':`<td>${wlp(you)}</td><td>${sized||!n?you.units:'No sizes'}</td><td>${J?`${G} of ${J}`:'None yet'}</td>`}</tr><tr><th>The board${old.length?`, since ${E(W[old.length].title)}`:''}</th><td>${wlp(board)}</td><td>${board.units}</td><td>Not kept</td></tr></tbody></table>
+${lost?`<p class="mu sm">${lost} finished game${lost==1?' has':'s have'} no score, so ${lost==1?"it isn't":"they aren't"} counted.</p>`:''}
+${old.length?bySize(all('you')):''}<h2>Week by week</h2><table class="ssn"><thead><tr><th>Week</th><th>You</th><th>Units</th><th>Good numbers</th><th>The board</th></tr></thead><tbody>${W.map(w=>{const y=Rules.record(w.t.you);return `<tr><th>${E(w.title.replace('Week ',''))}</th>${w.t.L.length?`<td>${wlp(y)}</td><td>${y.units}</td><td>${w.t.judged?`${w.t.good} of ${w.t.judged}`:'None'}</td>`:`<td colspan="3" class="mu">No finished picks</td>`}<td${w.was?' class="mu">Not kept':`>${wlp(Rules.record(w.t.card))}`}</td></tr>`}).join('')}</tbody></table>
+<div class="noload"><button data-hist="1"${n?'':' disabled'}>Copy the history</button></div>`}
+const history1=()=>weeksNow().map(w=>{const y=Rules.record(w.t.you);return[`${w.title}: ${w.t.L.length?`${wlp(y)}, ${units1(y.units)} won${w.t.judged?`, ${w.t.good} of ${w.t.judged} good numbers`:''}`:'no finished picks'}.${w.was?'':` The board ${wlp(Rules.record(w.t.card))}.`}`,...(w.was||[]).map(p=>`  ${p.side} ${sg(+p.number)}, ${units1(p.units)}: ${p.state} (${p.game})`),
+...(w.was?[]:w.t.L).map(x=>`  ${nameNum(x)}${x.p.units?', '+units1(x.p.units):''}: ${x.state}${x.state=='push'?'':' by '+Math.abs(x.margin)}, ${x.k?pc(x.k.p)+' at kickoff':'no kickoff price'}${x.p.reason?`. Why: ${x.p.reason}`:''}${w.d['answer:'+x.g.id]?`. Looking back: ${String(w.d['answer:'+x.g.id]).replace(/\s+/g,' ')}`:''}`)].join('\n')}).join('\n\n');
+// A browser that hasn't opened the private link can't know your picks, which isn't the same as having none.
+const noPicks={off:'If your picks are on another device, open your private link here once and they show up.',waiting:'Getting your picks from your other devices\u2026',down:"Couldn't reach your shared picks. This device will keep trying.",refused:"This device's link isn't right any more. Open your private link again to get your picks."};
+const SYNCED={off:()=>'These picks are only on this device.',waiting:()=>'Getting the picks from your other devices\u2026',on:()=>`Shared between your devices, last synced ${at(Sync.at)}.`,
+down:()=>"Couldn't reach your shared picks. This device has its own copy and will keep trying.",refused:()=>"This device's link isn't right any more. Open your private link again to share picks."};
+const review=()=>`<button class="lk bk" data-f="card">Back to my picks</button><div class="seg spn" role="group" aria-label="Review">${[['week','This week'],['season','Season']].map(s=>`<button data-span="${s[0]}" aria-pressed="${span==s[0]}">${s[1]}</button>`).join('')}</div>${span=='week'?reviewWeek():season()}<p class="mu sm" data-d="sync" style="margin-top:22px">${SYNCED[Sync.state]()}</p>`;
+
+// Update the page in place, so a price change never moves focus, closes a panel or swallows a tap.
+function morph(a,b){if(a.nodeType!=b.nodeType||a.nodeName!=b.nodeName||key(a)!=key(b))return a.replaceWith(b);
+if(a.nodeType==3){if(a.data!=b.data){a.data=b.data;const v=a.parentElement;if(v.classList.contains('v')){v.classList.remove('tick');void v.offsetWidth;v.classList.add('tick')}}return}
+if(a.matches('.ch:is(:hover,:focus-visible),[data-rd]:has(+.ch:is(:hover,:focus-visible))'))return;
+for(const x of [...a.attributes])if(!b.hasAttribute(x.name)&&x.name!='open')a.removeAttribute(x.name);
+for(const x of b.attributes)if(a.getAttribute(x.name)!=x.value&&!(x.name=='class'&&a.classList.contains('v')))a.setAttribute(x.name,x.value);
+fill(a,[...b.childNodes])}
+// Games and their panels are matched by key, so one that stays on the page stays open when others come and go.
+const key=n=>n.id||n.dataset?.d;
+function fill(a,B){const keep=new Set(B.map(key).filter(Boolean)),old=new Map();for(const e of [...a.children]){const k=key(e);if(k)keep.has(k)?old.set(k,e):e.remove()};
+let c=a.firstChild;for(const n of B){const k=old.get(key(n));if(k){while(c&&c!=k&&!key(c)){const x=c.nextSibling;c.remove();c=x}if(c==k)c=c.nextSibling;else a.insertBefore(k,c);morph(k,n)}
+else if(!c||key(c))a.insertBefore(n,c);else{const x=c.nextSibling;morph(c,n);c=x}}while(c){const x=c.nextSibling;c.remove();c=x}}
+const put=(q,h)=>{const t=document.createElement('template');t.innerHTML=h;const a=document.activeElement,game=a.closest('article'),after=game&&[...$('#list').querySelectorAll('article')],li=a.closest('.li')?.dataset.d;fill($(q),[...t.content.childNodes]);
+if(game?.isConnected&&(!a.isConnected||a.disabled))game.focus({preventScroll:true});else if(a!=document.activeElement&&a.isConnected)a.focus({preventScroll:true});
+// A pick's controls go at kickoff. Its line is still there.
+else if(li&&!a.isConnected)$(`[data-d="${li}"] .who2`)?.focus({preventScroll:true})
+// A game that stops leading Markets still has its own row there.
+else if(a.dataset.d&&a.dataset.go&&!a.isConnected)$(`[data-d="row-${a.dataset.go}"] button`)?.focus({preventScroll:true})
+// A game that leaves the view hands the keyboard to the next one down.
+else if(game&&!game.isConnected)(after.slice(after.indexOf(game)).find(x=>x.isConnected)||$('#nav [aria-current]'))?.focus({preventScroll:true})};
+// Games get shorter and change places when they kick off, end, or trade places. Hold the page still around what you're looking at:
+// the open game in view, or the one under the pointer, or else whichever would move least,
+// looking first at the ones you can still pick. At the very top, only an open game holds it.
+/** @type {[number,number]|null} */let mouse=null;document.addEventListener('pointermove',e=>mouse=e.pointerType=='mouse'?[e.clientX,e.clientY]:null,{passive:true});
+function steady(change){const V=[...document.querySelectorAll('#list :is(article,.li)')].map(a=>({a,r:a.getBoundingClientRect()})).filter(x=>x.r.bottom>64&&x.r.top<innerHeight);
+const open=V.find(x=>x.a.querySelector('.body')),under=mouse&&document.elementFromPoint(...mouse)?.closest('#list :is(article,.li)');change();if(!scrollY&&!open)return;
+const M=V.filter(x=>x.a.isConnected).map(x=>({...x,d:x.a.getBoundingClientRect().top-x.r.top}));if(!M.length)return;
+const by=M.find(x=>x.a==open?.a)||M.find(x=>x.a==under&&Math.abs(x.d)<innerHeight/2)||[M.filter(x=>x.a.querySelector(':is(.side,.sz button):enabled')),M].find(l=>l.length).reduce((m,x)=>Math.abs(x.d)<Math.abs(m.d)?x:m);
+if(Math.abs(by.d)>=1)scrollBy({top:by.d,behavior:'instant'})}
+// A finger or mouse button down on the list holds the order, and for a moment after, so a tap lands on what you aimed at.
+let letGo;const hold=e=>{if(e.target.closest?.('#list')){clearTimeout(letGo);touching=true}},release=e=>{if(!touching||e.touches?.length)return;clearTimeout(letGo);letGo=setTimeout(()=>{touching=false;draw()},700)};
+for(const n of['touchstart','mousedown'])document.addEventListener(n,hold,{passive:true});for(const n of['touchend','touchcancel','mouseup'])document.addEventListener(n,release,{passive:true});addEventListener('blur',release);
+let shown;
+// Edges only lists games you can still pick, but one you have open stays where it was when it kicks off, until you close it or leave.
+let edgesHad=new Map; // each game Edges showed last, and its edge then
+function edges(){if(shown!='best')edgesHad=new Map;const had=edgesHad,x=g=>shutAt(g)?had.get(g.id):edgeOf(g).x;
+const L=D.games.filter(g=>!shutAt(g)||had.has(g.id)&&openGames.has(g.id)).sort((a,b)=>x(b)-x(a)||Date.parse(a.t)-Date.parse(b.t));edgesHad=new Map(L.map(g=>[g.id,x(g)]));return L}
+function edgeNote(L){const o=L.filter(old).length;return L.length?`<p class="mu">Your contest number against the market, biggest gap first.${o?` ${o==L.length?'Every line is':o==1?'1 game has a line':o+' games have lines'} more than a day old, so ${o==1&&L.length>1?'it doesn\'t':'they don\'t'} count as an edge.`:''}${o==L.length||L.some(g=>edgeOf(g).x)?'':' Nothing is off the market right now.'}</p>`:'<p class="mu">Every game has closed.</p>'}
+// A saved pick is two keys: pick:<game> is the team, as it always was, and more:<game> is everything else about it:
+// {side, units, reason, number, at}. number is the side's spread when you picked it.
+// Won and lost are worked out from these and the score, never saved.
+// Read a save only through here. It checks that the team is in the game, so nothing else in a save can reach the page.
+// A pick saved before numbers were locked as you pick has none, and takes the contest's.
+const readPick=(d,g)=>{const p=Rules.readPick(d['pick:'+g.id],d['more:'+g.id],[g.a.ab,g.h.ab]);return p&&{...p,number:p.number??contestNumber(g,p.side)}};
+const myPick=g=>readPick(P,g);
+// Going to the other side keeps the size. The reason and the number belonged to the old side, so they go.
+function setPick(d,g,change){const was=readPick(d,g)||{side:null,units:null,reason:'',number:null,at:null},now={...was,...change};
+if(was.side&&now.side!=was.side)Object.assign(now,{reason:'',number:null,at:null},change);d['pick:'+g.id]=now.side;d['more:'+g.id]=now}
+const dropped=new Map; // what a removed pick held, in case the same team is tapped again
+function dropPick(d,g){const p=readPick(d,g);if(p)dropped.set(g.id+p.side,p);delete d['pick:'+g.id];delete d['more:'+g.id]}
+// The kickoff price: kick:<game> holds the last chance to cover this board saw before kickoff, for the home side at your number, and when.
+// It is only taken in the last 15 minutes and from live prices, so a board that wasn't open near kickoff has none. It never changes afterwards.
+const NEAR=9e5,closing=()=>D.games.filter(g=>myPick(g)&&!shutAt(g)&&Date.parse(g.t)-Date.now()<=NEAR);
+const homeNumber=(g,p)=>Rules.numberFor(sideOf(g,p.side),p.number);
+function keepKick(d){for(const g of closing()){const p=readPick(d,g);if(!p)continue;const n=homeNumber(g,p);
+const seen=[fresh(N.pmAt)&&[homeCover(g,X[g.id].c,N.pm,n),N.pmAt],fresh(N.kxAt)&&[kxHome(g,N.kx,n),N.kxAt],n==g.cs&&g.bt&&fresh(g.bt)&&[bookCover(g,g.h.ab),g.bt]].filter(x=>x&&x[0]!=null);
+if(seen.length)d['kick:'+g.id]={number:n,home:+middle(seen.map(x=>x[0])).toFixed(4),at:Math.max(...seen.map(x=>x[1]))}}}
+function kickOf(g,p,d=P){const k=d['kick:'+g.id],early=k&&Date.parse(g.t)-k.at;if(!k||k.number!=homeNumber(g,p)||!(k.home>=0&&k.home<=1)||!(early>=0&&early<=NEAR+9e4))return null;return{p:p.side==g.h.ab?k.home:1-k.home,at:k.at}}
+// A kickoff price kept for another number than the one the pick ended up at, as that number for the pick's side.
+const kickElse=(g,p,d=P)=>{const n=d['kick:'+g.id]?.number;return p&&Number.isFinite(n)&&!kickOf(g,p,d)&&n!=homeNumber(g,p)?Rules.numberFor(sideOf(g,p.side),n):null};
+const kickLine=g=>{const p=myPick(g),k=p&&kickOf(g,p);return p?`<p class="mu sm" style="margin-top:12px">${k?`${E(team(g,p.side).nm)} ${sg(p.number??Rules.numberFor(sideOf(g,p.side),g.cs))} was ${pc(k.p)} to cover at kickoff, seen at ${at(k.at)}.`:kickElse(g,p)!=null?`No kickoff price at ${sg(p.number??contestNumber(g,p.side))}. The one the board saw was at ${sg(kickElse(g,p))}.`:"No kickoff price. The board wasn't open with live prices in the 15 minutes before kickoff."}</p>`:''};
+// final:<game> keeps a finished score, away first, for your picks and the board's card, so a season can be added up after the feed forgets it.
+function keepFinals(games,d,score,state){const L=games.filter(g=>(readPick(d,g)||g.card)&&score(g)?.end).map(g=>['final:'+g.id,[score(g).a,score(g).h]]).filter(([k,v])=>String(d[k])!=String(v));
+if(L.length)state.change(d=>{for(const[k,v]of L)d[k]=v})}
+const finalOf=(d,g)=>{const f=d['final:'+g.id];return Array.isArray(f)&&f.length==2&&f.every(Number.isFinite)?{a:f[0],h:f[1],end:true}:null};
+const picked=()=>D.games.filter(myPick);
+let drawn=0; // so a laptop waking up redraws old scores before it waits on the feeds
+// Live opens with your figures. With nothing on, it says when the next kickoff is.
+function liveTop(L){const n=D.games.filter(g=>!shutAt(g)).sort((a,b)=>Date.parse(a.t)-Date.parse(b.t))[0];
+return (N.scMiss>1&&D.games.some(g=>phase(g)==0)?`<p class="al" data-d="noscores" role="status"><b>Scores aren't coming in.</b> Nothing since ${at(N.scAt)}. This keeps trying.</p>`:'')+(L.some(g=>spot(g).p==0)?'':`<p class="mu">${n?`Nothing is playing. ${E(n.a.nm)} at ${E(n.h.nm)} is next, ${stampET(n.t)} ET.`:'Every game is over.'}</p>`)}
+function draw(){drawn=Date.now();
+const here=placeOf(f),sub=here[0]=='card'?[]:views(here);
+put('#nav',PLACES.map(p=>`<button data-place="${p[0]}" ${p==here?'aria-current="page"':''}>${p[1]}</button>`).join(''));
+put('#sub',sub.length<2?'':sub.map(v=>{const t=T.find(t=>t[0]==v);return `<button data-f="${v}" aria-pressed="${f==v}">${t[1]}${['how','pm'].includes(v)?'':`<small>${D.games.filter(t[2]).length}</small>`}</button>`}).join(''));put('#next',next());put('#feeds',f=='card'&&!picked().length?'':feeds());
+if(shown!=f)spots.clear();const L=['card','watch','lean'].includes(f)?[]:f=='best'?edges():D.games.filter(T.find(t=>t[0]==f)[2]).sort(bySpot);
+const yours=L.some(g=>spot(g).mine),group=g=>{const x=spot(g);return x.p==1?dy(g.t):x.p==2?'Finished':x.mine?'Your picks, playing now':yours?'Other live games':'Playing now'};
+let d='',h=f=='card'?myPicks():f=='watch'?watching():f=='lean'?leans():f=='live'?liveTop(L):f=='best'?edgeNote(L.filter(g=>!shutAt(g))):'';for(const g of L){const k=f!='best'?group(g):edgesHad.get(g.id)?'Your number beats the market':'No edge';if(k!=d){h+=`<h2>${k}</h2>`;d=k}h+=card(g)}
+if(L.length&&here[0]=='find')h+=`<p class="mu sm" style="margin-top:14px">Splash numbers are from ${E(WEEK.splashAt)} and don't update here.</p>`;
+h=f=='review'?review():f=='how'?$('#how').innerHTML.replace('<div id="mv"></div>',`<div id="mv">${moves()}</div>`):f=='pm'?pmTable():h;
+const l=$('#list');if(shown!=f){const open=new Set([...l.querySelectorAll('details[open]')].map(d=>d.dataset.d));l.classList.remove('in');l.innerHTML=h;l.querySelectorAll('details').forEach(d=>d.open=open.has(d.dataset.d));if(shown)void l.offsetWidth;l.classList.add('in');shown=f}else steady(()=>put('#list',h));
+$('#nosave').textContent=pi.state.ok?'':"This browser isn't saving your picks. Write them down before you close the page.";
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// Links. The address says which place you're in and which game you opened: #find/nfl, #card, #find/live/CAR-PIT.
+// A game's link names its week too, so it still opens that game once a new week is up. Picks are never in it. Only a link of picks has them, and takeLink in card.js clears it.
+const tag=g=>g.a.ab+'-'+g.h.ab;
+const address=(v,g)=>location.pathname+(g||WEEK.id!=WEEKS.at(-1)?'?week='+WEEK.id:'')+'#'+[placeOf(v)[0],SLUG[v],g&&encodeURIComponent(tag(g))].filter(Boolean).join('/');
+// Links from when Live and Review were places of their own.
+const OLD={live:['find','live'],review:['card','review']};
+function readLink(){let a;try{a=decodeURIComponent(location.hash.slice(1)).split('/')}catch{return null}
+if(OLD[a[0]])a.splice(0,1,...OLD[a[0]]);const p=PLACES.find(p=>p[0]==a[0]);if(!p)return null;let v=openOn(p),i=1;const named=views(p).find(v=>SLUG[v]&&SLUG[v]==a[i]);if(named){v=named;i++}
+const g=a[i]&&D.games.find(g=>tag(g)==a[i]);if(a[i]&&!g||a.length>i+1)return null;return{v:g&&!inView(v,g)?'all':v,g}}
+const inView=(v,g)=>!['pm','how','review','watch','card','lean'].includes(v)&&(v=='best'?!shutAt(g):T.find(t=>t[0]==v)[2](g));
+// The history entry remembers how far down you were and what was open, so Back and refresh land where you left.
+let saving;const keep=()=>{clearTimeout(saving);try{history.replaceState({y:Math.round(scrollY),open:[...openGames]},'')}catch{}};
+addEventListener('scroll',()=>{if(!D)return;clearTimeout(saving);saving=setTimeout(keep,250)},{passive:true});addEventListener('pagehide',()=>D&&keep());history.scrollRestoration='manual';
+function visit(v,g){gone=linked=null;keep();try{history.pushState(null,'',address(v,g))}catch{}f=v;took=null;const top=$('#top').getBoundingClientRect().top<=0;draw();if(document.activeElement==document.body)$('#nav [aria-current]')?.focus({preventScroll:true});if(top&&!g)scrollTo(0,$('#top').nextElementSibling.offsetTop-64)}
+function pin(g){try{history.replaceState({y:Math.round(scrollY),open:[...openGames]},'',address(f,g))}catch{}}
+function arrive(){clearTimeout(saving);f='card';linked=null;const l=takeLink()?null:readLink(),was=history.state;took=null;if(was?.open){openGames.clear();for(const i of was.open)openGames.add(i)}if(l?.g)openGames.add(l.g.id);f=l?.v||(Sync.linked?'review':'card');draw(); // a private link shows its answer on Review
+const a=l?.g&&$('#g'+l.g.id);if(was?.y!=null)scrollTo(0,was.y);else if(a){a.scrollIntoView();a.focus({preventScroll:true})}else scrollTo(0,0)}
+// A private link opened where the board is already open only changes what follows #, so the page has to load again to use it.
+addEventListener('popstate',()=>{if(/^#sync=/.test(location.hash))return location.reload();if(!D)return;const w=new URLSearchParams(location.search).get('week');if(w&&w!=WEEK.id)location.reload();else arrive()});
+async function copyText(t){t=t.replaceAll('−','-');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}
+// Blocked both ways: show the text, so there is still something to copy.
+if(!ok){const d=$('#paste'),x=d.querySelector('textarea');x.value=t;d.showModal();x.focus();x.select()}$('#said').textContent=ok?'Copied':'';return ok}
+async function copyLink(b,id){const g=D.games.find(g=>g.id==id),ok=await copyText(location.origin+address('all',g));$('#said').textContent=b.textContent=ok?'Link copied':'Copy failed';setTimeout(()=>{$('#said').textContent='';draw()},1500)}
+// Where you pressed to open another page. A slow second tap on that spot was meant for the button, not for the game now under it.
+/** @type {{x:number,y:number,at:number}|null} */let pressed=null;const again=e=>!!pressed&&e.detail>0&&Date.now()-pressed.at<2000&&Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)<12;
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+if((bounced()||again(e))&&b.closest('#list'))return;if(s.retry)start();else if(s.x)cardTap(b);else if(s.span){span=s.span;draw();if(span=='season'&&!past)loadPast()}else if(s.past){pastBad=false;draw();loadPast()}else if(s.hist)copyText(history1()).then(ok=>{b.textContent=ok?'Copied':'Copy failed';setTimeout(draw,1500)});else if(s.place){const p=PLACES.find(p=>p[0]==s.place);if(placeOf(f)!=p||f=='review')visit(openOn(p));else if(scrollY)scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})}else if(s.f){const inList=b.closest('#list');if(s.look){span=s.look;if(span=='season'&&!past)loadPast()}if(f!=s.f)visit(s.f);if(inList){movedAt=Date.now();pressed=e.detail?{x:e.clientX,y:e.clientY,at:movedAt}:null}}else if(s.copy)copyLink(b,s.copy);else if(s.news)newsTap(s.news);else if(s.start)startAnswer(s.start);else if(s.by){by2=s.by;draw()}else if(s.open){const g=D.games.find(g=>g.id==s.open);if(openGames.delete(s.open)){if(readLink()?.g==g)pin(null)}else{openGames.add(s.open);pin(g)}draw()}else if(s.proof){openProof.has(s.proof)?openProof.delete(s.proof):openProof.add(s.proof);draw()}else if(s.jump){const g=byId(s.jump);openGames.add(s.jump);if(['card','watch','lean'].includes(f))visit('all',g);else{pin(g);draw()}const a=$('#g'+s.jump);a.querySelector('.row').focus({preventScroll:true});a.scrollIntoView({behavior:calm.matches?'auto':'smooth'})}else if(s.go){openGames.add(s.go);visit('all',D.games.find(g=>g.id==s.go));const d=$(`details[data-d="${s.go}-pm"]`);d.open=true;d.closest('article').scrollIntoView();const m=d.querySelector('summary');m.focus({preventScroll:true});m.scrollIntoView({block:'nearest'})}else if(s.take){took=[];for(const g of openLeans()){const s=leanOf(g);pi.state.change(d=>setPick(d,g,newPick(g,s,startSize(g,s))));took.push([g.id,s])}draw();$('[data-undo]')?.focus({preventScroll:true})}
+else if(s.undo){const U=took;took=null;pi.state.change(d=>{for(const[i,t]of U){const g=byId(i),p=readPick(d,g);if(p?.side==t&&!shutAt(g))dropPick(d,g)}});$('[data-take]')?.focus({preventScroll:true})}
+else if(s.g){const g=byId(s.g);took=null;if(shutAt(g))return draw();tapTeam(g,s.s);draw()}};
+function openWeek(id,w){for(const g of w.games){g.mk0=g.mk;for(const k of['note','inj','open'])if(g[k])g[k]=minus(g[k])}
+WEEK={...w,id};D={stamp:w.linesAt,games:w.games};M={stamp:w.polymarketAt,base:w.polymarketBase,g:w.history};X=w.markets;KS=w.kalshi||{};KX_AT=w.kalshiAt;HOME=w.bookTeams;C=w.colors;
+for(const i in KS)KQ[X[i].k.w]=KS[i][0],X[i].k.c.forEach((c,j)=>KQ[c[1]]=KS[i][j+1]);
+Object.assign(N.kx,KQ);document.title=$('h1').textContent=`WCFL ${w.title} board`;pi={state:saved(id)};
+let first=true;pi.state.watch(s=>{P=s||{};if(first){first=false;arrive()}else draw()});Sync.start(opened,draw);setInterval(draw,60000);poll();setInterval(poll,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw();poll()})}
+// Opens the last week in weeks/index.json. ?week= opens an earlier one.
+const file=async u=>{const r=await fetch(u,{cache:'no-cache',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(String(r.status));return r.json()};
+async function start(){put('#list','<p class="mu" role="status">Loading the games\u2026</p>');let id,w;
+try{const {weeks}=await file('weeks/index.json'),ask=new URLSearchParams(location.search).get('week');WEEKS=weeks;id=weeks.includes(ask)?ask:weeks.at(-1);w=await file(`weeks/${id}.json`)}
+catch{return put('#list','<div class="noload" role="alert"><p>The games didn\u2019t load. Your picks are still saved in this browser.</p><button data-retry="1">Try again</button></div>')}
+openWeek(id,w);document.documentElement.dataset.up=''}
+start();
+
 </script></body></html>
