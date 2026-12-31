@@ -28,7 +28,7 @@ Leave `cs`, `card`, `mk`, `p` and `linesAt` alone. Watch counts line moves from 
 
 ## Before Splash's numbers are in
 
-Put the market's number in `cs`, add `"from": "market"` to the game and leave `card` as `null`. The page then says the game has no Splash number, and shows no edge or lean on it. When you have Splash's number, put it in `cs`, take `from` out, and set `side`, `p` and `splashAt` to match.
+Put the market's number in `cs`, add `"from": "market"` to the game and leave `card` as `null`. The page then says the game has no Splash number, and shows no edge or lean on it. When you have Splash's number, put it in `cs`, take `from` out, and set `side`, `p`, the last two parts of `fpi` and `splashAt` to match.
 
 ## A game that's canceled or moved
 

@@ -40,7 +40,9 @@ async function open(browser, { now, save = {}, feeds = {}, files = {}, width = 3
   const b = {
     page, feeds, errors,
     load: async (link = '') => { await page.goto(HOST + '/' + link); await ready() },
-    pass: async ms => { await page.clock.runFor(ms); await ready() },
+    // In steps shorter than the board's nine second limit on a request, letting the feeds answer after each. One long jump would cancel
+    // any answer that takes a moment on a busy machine. Only the last two minutes matter for that, so a longer wait jumps to them.
+    pass: async ms => { const jump = Math.max(0, ms - 120e3); if (jump) { await page.clock.runFor(jump); await ready() } for (let left = ms - jump; left > 0; left -= 5000) { await page.clock.runFor(Math.min(left, 5000)); await ready() } },
     tap: async q => { await settle(page); await page.locator(q).first().click() },
     text: async (q = '#list') => (await page.locator(q).allInnerTexts()).join(' ').replace(/\s+/g, ' '),
     go: view => go(page, view),

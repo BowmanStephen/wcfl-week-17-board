@@ -3,6 +3,10 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { weeks } = require('../weeks/index.json');
 
+// Games whose Splash number Polymarket has no market at, by week: Ravens at Bengals, 11.5.
+/** @type {Record<string, string[]>} */
+const NO_MARKET = { 17: ['401873156'] };
+
 test('there is a week to open', () => assert.ok(weeks.length));
 
 for (const id of weeks) test(`week ${id} is complete`, () => {
@@ -26,6 +30,8 @@ for (const id of weeks) test(`week ${id} is complete`, () => {
     // The market at the contest number, or either side of it when the number is whole.
     const { w: winner, c } = w.markets[g.id];
     assert.ok(winner, name);
+    // Polymarket sometimes stops short of Splash's number. Then the board says so, but the price has to be missing too.
+    if (NO_MARKET[id]?.includes(g.id)) { assert.ok(!c.some(r => r[0] == g.cs) && !w.history[g.id].c.some(r => r[0] == g.cs), `${name} has a market at ${g.cs} after all`); continue }
     for (const n of g.cs % 1 ? [g.cs] : [g.cs - .5, g.cs + .5]) {
       assert.ok(c.some(r => r[0] == n), `${name} needs a market at ${n}`);
       assert.ok(w.history[g.id].c.some(r => r[0] == n), `${name} needs a price at ${n}`);
@@ -37,6 +43,11 @@ for (const id of weeks) test(`week ${id} is complete`, () => {
     if (!s) continue;
     const past = s[2] - s[1] + g.cs;
     assert.equal(p.p, past == 0 ? 'Push' : past > 0 ? g.h.ab : g.a.ab, `${p.w} on ${g.a.ab} at ${g.h.ab}`);
+  }
+  // FPI's gap is measured from the contest number, so it has to move when the number does.
+  for (const g of w.games) {
+    const [fav, by, side, gap] = g.fpi, x = (fav == g.h.ab ? 1 : -1) * by + g.cs;
+    assert.ok(Math.abs(Math.abs(x) - gap) < .11 && (gap < .11 || side == (x > 0 ? g.h.ab : g.a.ab)), `FPI on ${g.a.ab} at ${g.h.ab} is ${x.toFixed(1)} from the number, and the file says ${side} ${gap}`);
   }
   // A figure quoted in a note has to be the one the board shows beside it: tickets, how the books split, and the Splash number.
   let quoted = 0;

@@ -99,7 +99,13 @@ async function open(browser, { root = path.join(__dirname, '../..'), time = TIME
       // Wait until the board has drawn and its feeds have answered.
       async ready() { await page.waitForFunction(() => document.querySelector('#nav button') && document.querySelector('#list')?.children.length); for (let i = 0; i < 80 && (asking || !i); i++) await page.waitForTimeout(25); await page.waitForTimeout(25) },
       // Let the clock run, the way it does when you leave the page open.
-      async pass(ms) { await page.clock.runFor(ms); await page.waitForTimeout(80) },
+      // The last two minutes go in steps, as in tests/open.js, so a feed that is slow to answer isn't cancelled by the clock.
+      async pass(ms) {
+        const jump = Math.max(0, ms - 120e3);
+        if (jump) await page.clock.runFor(jump);
+        for (let left = ms - jump; left > 0; left -= 5000) { await page.clock.runFor(Math.min(left, 5000)); for (let i = 0; i < 80 && asking; i++) await page.waitForTimeout(25) }
+        await page.waitForTimeout(80);
+      },
       picks: () => page.evaluate(k => { const d = JSON.parse(localStorage.getItem(k) || '{}'), out = {}; for (const [key, v] of Object.entries(d)) { const [kind, id] = key.split(':'); if (kind == 'pick') out[id] = { side: v, ...(d['more:' + id]?.side == v ? d['more:' + id] : {}) } } return out }, KEY),
       raw: () => page.evaluate(k => localStorage.getItem(k), KEY),
       async restore(raw) { await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, raw]); await page.reload(); await b.ready() },
