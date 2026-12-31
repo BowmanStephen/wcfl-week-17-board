@@ -2,6 +2,7 @@
 // Run: node tests/sync.js
 const { chromium } = require('playwright');
 const { HOST, serve, go } = require('./serve.js');
+const { Moments, entry, final, id } = require('./open.js');
 const KEY = 'test-key-'.padEnd(43, 'x'), NOW = new Date('2026-12-25T05:00:00Z');
 let failed = 0;
 const ok = (name, right, got) => { if (!right) failed++; console.log(right ? 'ok  ' : 'FAIL', name, right ? '' : JSON.stringify(got)) };
@@ -15,7 +16,7 @@ const ok = (name, right, got) => { if (!right) failed++; console.log(right ? 'ok
     write: async (text, etag) => { if (file.race) { file.race(); file.race = null } if ((etag ?? '0') != file.n) return null; file.text = text; file.writes++; return String(++file.n) },
   });
   const browser = await chromium.launch();
-  async function device(save) {
+  async function device(save, now = NOW) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     await serve(context);
     await context.route('https://wcfl-kalshi-relay.vercel.app/api/picks', async route => {
@@ -26,7 +27,7 @@ const ok = (name, right, got) => { if (!right) failed++; console.log(right ? 'ok
     if (save) await context.addInitScript(s => location.protocol == 'about:' || localStorage.getItem('wcfl-week-16') || localStorage.setItem('wcfl-week-16', s), JSON.stringify(save));
     const page = await context.newPage();
     page.on('pageerror', e => ok('no page error', false, e.message));
-    await page.clock.install({ time: NOW });
+    await page.clock.install({ time: now });
     const open = async (hash = '') => { await page.goto('about:blank'); await page.goto(HOST + '/' + hash); await page.waitForSelector('#nav button') };
     return { page, open,
       state: want => page.waitForFunction(w => Sync.state == w, want),
@@ -94,6 +95,37 @@ const ok = (name, right, got) => { if (!right) failed++; console.log(right ? 'ok
   const other = await device();
   await other.open('#sync=' + 'w'.repeat(43)); await other.state('refused');
   ok('a wrong link says so', /link isn't right/.test(await other.page.innerText('#list')));
+
+  // Answers in Review, on two devices that both have the page open. Each picks up what the other typed, on screen as well as in the save.
+  file.text = null; file.n = 0;
+  const over = { ...entry('KC', 1), ...final('KC', 20, 23) }, answer = 'answer:' + id('KC');
+  const [first, second] = [await device(over, Moments.OVER), await device(over, Moments.OVER)], box = d => d.page.locator('#ans');
+  const saved = d => d.page.evaluate(k => JSON.parse(localStorage.getItem('wcfl-week-16'))[k], answer), there = () => JSON.parse(file.text)['16'][answer];
+  const cursor = d => box(d).evaluate(e => [document.activeElement == e, e.selectionStart, e.selectionEnd]);
+  // Types on one, and lets it reach the other.
+  const send = async (from, to, words) => { await box(from).fill(words); await from.pass(3500); await to.pass(121e3) };
+  for (const d of [first, second]) { await d.open('#sync=' + KEY); await d.state('on'); await go(d.page, 'review') }
+
+  await send(first, second, 'Mine, first');
+  ok('an answer typed on one device shows on the other', await box(second).inputValue() == 'Mine, first', await box(second).inputValue());
+  await send(second, first, 'Newer, from the laptop');
+  ok('a newer answer shows in a box you had typed in', await box(first).inputValue() == 'Newer, from the laptop', await box(first).inputValue());
+  // The box was never left, so this is also an answer landing while you're in it.
+  ok('and leaves you in the box, at the end of the newer words', String(await cursor(first)) == 'true,22,22', await cursor(first));
+  await first.page.keyboard.type('!'); await first.pass(3500);
+  ok('your next key adds to the newer answer, not the old one', await saved(first) == 'Newer, from the laptop!' && there() == 'Newer, from the laptop!', [await saved(first), there()]);
+  await second.pass(121e3);
+  ok('and that goes back to the other device', await box(second).inputValue() == 'Newer, from the laptop!', await box(second).inputValue());
+
+  await send(second, first, '');
+  ok('an answer emptied on one device empties on the other', await box(first).inputValue() == '' && await saved(first) === undefined && there() === undefined, [await box(first).inputValue(), await saved(first), there()]);
+  await box(first).focus(); await first.page.keyboard.type('New'); await first.pass(3500);
+  ok('and the old words stay gone when you type again', await saved(first) == 'New' && there() == 'New', [await saved(first), there()]);
+
+  // Nothing newer from the other device: a sync leaves your words and your place in them alone.
+  await box(first).fill('The hook mattered'); await box(first).evaluate(e => e.setSelectionRange(4, 4));
+  await first.pass(121e3); await first.page.keyboard.type('half ');
+  ok('a sync with nothing newer leaves your place in the box', await saved(first) == 'The half hook mattered' && String(await cursor(first)) == 'true,9,9', [await saved(first), await cursor(first)]);
 
   await browser.close();
   console.log(failed ? failed + ' failed' : 'All right');

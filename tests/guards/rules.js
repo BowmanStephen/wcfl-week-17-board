@@ -437,6 +437,16 @@ const rules = {
       }
       await t.close();
     }
+    // The same field in two tabs. What the second one saved is what the first goes on from, even if you typed there before.
+    const m = await open({ time: TIMES.late, picks: allIn(nine), feed: newFeed({ scores: { PIT: [24, 17, true], ATL: [10, 30, true], KC: [20, 23, true] } }) }); await m.pass(12000);
+    const o = await m.tab(); await o.ready(); await o.pass(12000);
+    for (const v of await m.views()) {
+      await m.view(v); await o.view(v); const [mine, theirs] = [m, o].map(t => t.page.locator('main input:visible, main textarea:visible').first()); if (!await mine.count() || !await theirs.count()) continue; saw(1);
+      await mine.fill('Old words'); await m.pass(300); await theirs.fill('Newer words'); await o.pass(300); await m.pass(300);
+      await mine.press('End'); await m.page.keyboard.type('!'); const kept = await m.raw();
+      if (!kept.includes('Newer words!')) say('Typing in a field wipes what another tab typed there since', `${where(v)}: ${kept.includes('Old words') ? 'the old words are' : 'neither is'} saved`);
+    }
+    await m.close();
     // A browser that won't save.
     const b = await open({ init: () => { Storage.prototype.setItem = () => { throw Error('full') } } }); await b.view((await b.views()).find(nfl)); const was = await b.text('main');
     await b.page.locator('#list [data-s=CAR]').click(); const fresh = (await b.text('main')).split('\n').filter(t => !was.includes(t)).join(' '); saw(1);

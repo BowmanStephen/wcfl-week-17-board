@@ -594,7 +594,8 @@ if(a.nodeType==3){if(a.data!=b.data){a.data=b.data;const v=a.parentElement;if(v.
 if(a.matches('.ch:is(:hover,:focus-visible),[data-rd]:has(+.ch:is(:hover,:focus-visible))'))return;
 for(const x of [...a.attributes])if(!b.hasAttribute(x.name)&&x.name!='open')a.removeAttribute(x.name);
 for(const x of b.attributes)if(a.getAttribute(x.name)!=x.value&&!(x.name=='class'&&a.classList.contains('v')))a.setAttribute(x.name,x.value);
-fill(a,[...b.childNodes])}
+// Once you've typed in a box, the page stops showing what's saved for it. If that changed somewhere else, show it, or your next key saves the old words over it.
+const now=a.nodeName=='TEXTAREA'&&a.defaultValue!=b.defaultValue?b.defaultValue:null;fill(a,[...b.childNodes]);if(now!=null&&a.value!=now)a.value=now}
 // Games and their panels are matched by key, so one that stays on the page stays open when others come and go.
 const key=n=>n.id||n.dataset?.d;
 function fill(a,B){const keep=new Set(B.map(key).filter(Boolean)),old=new Map();for(const e of [...a.children]){const k=key(e);if(k)keep.has(k)?old.set(k,e):e.remove()};
