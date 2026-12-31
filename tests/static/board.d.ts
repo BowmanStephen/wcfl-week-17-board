@@ -17,7 +17,7 @@ interface Game {
   wx: { t: number; fl: number; w: number; g: number; pp: number; pr: number } | null; ew: { t: number; g: number; p: number } | null;
   /** The market's number for the home side, the lowest and highest, how many books, and when they were read. */
   mk: number; mk0?: number; rng: number[]; nb: number; bt?: number; books: number[][];
-  pub: { t: number; m: number; n: number }; mod: { avg: number; sd: number; top: number; tv: (string | number)[][]; nf: number };
+  pub: { t: number; m: number; n: number }; mod: { avg: number; sd: number; top: number; tv: (string | number)[][]; nf: number } | null;
 }
 type Rung = [spread: number, token: string, paysHome: 0 | 1];
 interface Market { s: string; w: string; c: Rung[]; k?: { w: string; c: Rung[] } }

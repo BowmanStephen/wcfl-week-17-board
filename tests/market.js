@@ -17,6 +17,7 @@ const all = waiting([]), some = waiting(['SF', 'GB']);
     const { page, go } = await open(browser, { now: THURSDAY, view: 'all', files: all, width });
     const text = async () => (await page.innerText('#list')).replace(/\s+/g, ' ');
     ok(`every game says it's the market's number at ${width}`, /No game has a Splash number yet, so they show the market from Thu/.test(await text()), (await text()).slice(-300));
+    ok('and says so before the first game', /^These are market numbers\. Splash's aren't in yet\./.test(await text()), (await text()).slice(0, 200));
     ok('no game shows a lean', !/Lean/.test(await text()), await text());
     const row = page.locator(`[data-open="${id('CAR')}"]`), said = await row.getAttribute('aria-label') + await page.locator(`#g${id('CAR')} .side`).first().getAttribute('aria-label');
     ok("a screen reader isn't told of a lean either", !/lean/i.test(said), said);

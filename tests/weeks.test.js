@@ -11,6 +11,8 @@ for (const id of weeks) test(`week ${id} is complete`, () => {
   for (const t of [w.linesAt, w.polymarketAt]) assert.ok(Date.parse(t));
   if (Object.values(w.markets).some(m => m.k)) assert.ok(Date.parse(w.kalshiAt));
   assert.equal(new Set(w.games.map(g => g.id)).size, w.games.length);
+  const teams = w.games.flatMap(g => [g.a.ab, g.h.ab]);
+  assert.deepEqual(teams.filter((t, i) => teams.indexOf(t) != i), [], 'two teams share a short name, so they would share colors and links');
   for (const g of w.games) {
     const name = `${g.a.ab} at ${g.h.ab}`;
     assert.ok(Date.parse(g.t), name);

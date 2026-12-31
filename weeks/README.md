@@ -13,6 +13,7 @@ A name is used for good: picks are saved in the browser as `wcfl-week-<name>`. N
 | `history`, `polymarketBase` | A week of Polymarket prices per game. Hours count from `polymarketBase` |
 | `markets` | Market ids per game: Polymarket, and `k` for Kalshi. Leave `k` out if Kalshi has no market |
 | `kalshi` | Optional. Kalshi prices to show until live ones arrive |
+| `h.ab`, `a.ab` | Each team's short name, used once a week. If a college and an NFL team share one, give the college another: UH and UM in Week 17 |
 | `bookTeams` | The odds feed's id for each home team |
 | `colors` | Two colors for every team |
 
