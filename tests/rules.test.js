@@ -141,3 +141,26 @@ test('the market has turned on a lean only when it is clearly under even', () =>
   assert.equal(Rules.turned(.495), false);
   assert.equal(Rules.turned(.494), true);
 });
+
+// Every hand of sizes there is, checked against the league's own words rather than the code's list of mixes.
+test('of every hand up to ten picks, only the three legal mixes are complete', () => {
+  const legal = s => { const n = u => s.filter(x => x == u).length; return n(2) == 2 && n(1) == 6 && s.length == 8 || n(3) == 1 && n(2) == 1 && n(1) == 5 && s.length == 7 || n(5) == 1 && n(1) == 5 && s.length == 6 };
+  const hands = (left, from = 0) => left ? [[], ...Rules.SIZES.slice(from).flatMap((u, i) => hands(left - 1, from + i).map(h => [u, ...h]))] : [[]];
+  const all = hands(10);
+  assert.equal(all.length, 1001);
+  assert.equal(all.filter(h => Rules.card(h).state == 'complete').length, 3);
+  for (const h of all) {
+    assert.equal(Rules.card(h).state == 'complete', legal(h), String(h));
+    assert.equal(Rules.card([...h].reverse()).state, Rules.card(h).state, String(h));
+    assert.equal(Rules.card(h).state == 'over', h.reduce((a, b) => a + b, 0) > 10, String(h));
+    if (h.includes(5)) assert.notEqual(Rules.card(h, Infinity, true).state, 'complete', String(h));
+  }
+});
+
+test('for every score and number, one side wins and the other loses, or both push', () => {
+  for (let home = 0; home <= 45; home++) for (let away = 0; away <= 45; away++) for (let n = -20; n <= 20; n += .5) {
+    const h = Rules.grade({ side: 'home', number: Rules.numberFor('home', n) }, final(home, away)).state, a = Rules.grade({ side: 'away', number: Rules.numberFor('away', n) }, final(home, away)).state;
+    const want = home + n > away ? 'won,lost' : home + n < away ? 'lost,won' : 'push,push';
+    if (`${h},${a}` != want) assert.fail(`${away}-${home} at ${n}: ${h},${a}`);
+  }
+});

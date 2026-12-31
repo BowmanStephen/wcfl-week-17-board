@@ -13,7 +13,7 @@ One static page, `index.html`, served by GitHub Pages from `main`. There's no bu
 - **The owner merges.** Open a pull request and stop there. If they ask to see changes first, don't commit until they've answered.
 - **The repo is public.** Never commit keys, private links, other people's details or paid component code.
 - **A new page can run with an old script** for ten minutes after a merge. If that stops the first draw, `index.html` gets every file again and reloads once. Anything subtler than an error it can't see.
-- **Older saves must keep loading.** They live in the browser under `wcfl-week-16`. Read them only through `readPick`.
+- **Older saves must keep loading.** They live in the browser under `wcfl-week-<name>`, and every board on this address shares them, Week 16's included. Read them only through `readPick`.
 - **Talk like a bettor.** The owner is sharp, so don't explain betting terms.
 
 ## Where things are
@@ -33,4 +33,5 @@ One static page, `index.html`, served by GitHub Pages from `main`. There's no bu
 - Read and change saved picks only through `readPick`, `setPick` and `dropPick`. Lint and types enforce it.
 - Fixing a bug? Add the check that would have caught it, in the order [docs/check.md](docs/check.md) gives.
 - In a browser test, stop the clock with `page.clock.install({time})` before `goto`, because most bugs show up near a kickoff. After a press, wait with `settle` from `tests/serve.js`: the page ignores presses for a moment after things move.
+- The tests run on Week 16, whatever `weeks/index.json` lists, because their prices and scores are made for it.
 - Look at 390 and 1280 wide, in light and dark.

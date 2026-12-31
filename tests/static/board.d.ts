@@ -10,7 +10,7 @@ interface Game {
   at?: string;
   bowl: string; ven: string; city: string; h: Team; a: Team;
   /** The contest's number for the home side, and what it was on another site. */
-  cs: number; ms: number; ho: number; ao: number; tot: number; hml: number; aml: number; open: string;
+  cs: number; /** Set while Splash's number isn't known: `cs` is the market's until then. */ from?: 'market'; ms: number; ho: number; ao: number; tot: number; hml: number; aml: number; open: string;
   /** The side the board leans to and its chance to cover, then the board's own pick if it has one. */
   side: string; p: number; card: { s: string; u: number } | null;
   fpi: (string | number)[]; picks: { w: string; s: string; p: string }[]; note: string; inj: string; roof: string; bn?: string | null;

@@ -25,6 +25,10 @@ Sportsbook lines, prices, scores and news are live on the page. These aren't, so
 
 Leave `cs`, `card`, `mk`, `p` and `linesAt` alone. Watch counts line moves from them.
 
+## Before Splash's numbers are in
+
+Put the market's number in `cs`, add `"from": "market"` to the game and leave `card` as `null`. The page then says the game has no Splash number, and shows no edge or lean on it. When you have Splash's number, put it in `cs`, take `from` out, and set `side`, `p` and `splashAt` to match.
+
 ## A game that's canceled or moved
 
 Edit its line in `games`, and refresh the board.

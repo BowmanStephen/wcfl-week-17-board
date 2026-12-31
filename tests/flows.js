@@ -11,6 +11,7 @@ const off = { 'weeks/16.json': JSON.stringify({ ...week, games: week.games.map(g
 const won = (ab, chance) => ({ ...entry(ab, 1), ...(chance && kickoff(ab, chance)) });
 const tenUnits = Object.assign({}, entry('UNLV', 2), entry('CAR', 2), ...['UNC', 'KC', 'MINN', 'ATL', 'NYJ', 'TEN'].map(ab => entry(ab, 1)));
 const carWins = final('CAR', 20, 3), carLoses = final('CAR', 3, 20), playing = (a, h, ab = 'CAR') => ({ scores: { [ab]: [a, h, 'Q2', '1:10'] } });
+const waiting = { 'weeks/16.json': JSON.stringify({ ...week, games: week.games.map(g => ({ ...g, card: null, from: 'market' })) }) }; // no Splash numbers yet
 const even = Object.fromEntries(week.games.map(x => [x.h.ab, x.cs])), moved = { 'weeks/16.json': JSON.stringify({ ...week, games: week.games.map(x => x.id == id('CAR') ? { ...x, cs: 3.5 } : x) }) };
 const slow = { 'weeks/index.json': '{"weeks":["15","16"]}', 'weeks/15.json': null };
 
@@ -48,6 +49,7 @@ const MAPS = {
       ['Edges, with some', { now: THURSDAY, view: 'best' }, /Your number beats the market.*of edge/],
       ['Edges, none', { now: LATE, view: 'best', feeds: { home: even } }, /Nothing is off the market right now/],
       ['Edges, old lines', { now: LATE, view: 'best', feeds: { down: true } }, /more than a day old, so they don't count/],
+      ['Edges, no Splash numbers', { now: THURSDAY, view: 'best', files: waiting }, /None of these games has a Splash number yet/],
       ['Edges, closed', { now: OVER, view: 'best' }, /Every game has closed/, 'Markets, closed'],
       ['Markets', { now: THURSDAY, view: 'pm' }, /Gap is Polymarket against Kalshi/],
       ['Markets, closed', { now: OVER, view: 'pm' }, /Every game has closed/, 'Edges, closed'],
@@ -56,6 +58,7 @@ const MAPS = {
     "One game's states": [
       ["The board's lean", { now: THURSDAY, view: 'nfl', at: g('CAR') }, /Lean CAR [\d.]+% to cover/, 'A lean the books turned on'],
       ['A lean the books turned on', { now: THURSDAY, view: 'nfl', feeds: { home: { PIT: -3 } }, tap: g('CAR'), at: `#g${id('CAR')}` }, /Lean: CAR −2\.5, 2 units, books like PIT now/],
+      ['No Splash number yet', { now: THURSDAY, view: 'all', files: waiting, tap: `[data-open="${id('CAR')}"]`, at: `#g${id('CAR')}` }, /No Splash number yet Panthers −2\.5 is the market from/],
       ['Your side, with the board', { now: THURSDAY, view: 'nfl', save: pick('CAR', 1), at: g('CAR') }, /Your CAR [\d.]+% to cover/, 'Your number, frozen'],
       ['Your side, against the board', { now: THURSDAY, view: 'nfl', save: pick('PIT', 1), at: g('CAR') }, /Your PIT [\d.]+%, board leans CAR/],
       ['Your number, frozen', { now: THURSDAY, view: 'nfl', save: entry('CAR', 1), files: moved, tap: g('CAR'), at: `#g${id('CAR')}` }, /Panthers −2\.5, market .*Splash has moved to −3\.5/],

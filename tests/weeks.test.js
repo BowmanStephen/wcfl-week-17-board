@@ -16,6 +16,7 @@ for (const id of weeks) test(`week ${id} is complete`, () => {
     assert.ok(Date.parse(g.t), name);
     assert.ok([undefined, 'canceled', 'postponed'].includes(g.off), `${name} can only be off as canceled or postponed`);
     assert.ok(Number.isInteger(g.cs * 2), name);
+    assert.ok(g.from === undefined || g.from == 'market' && g.card === null, `${name} has no Splash number, so it can't have a lean`);
     for (const t of [g.a.ab, g.h.ab]) assert.equal(w.colors[t]?.length, 2, `${t} needs two colors`);
     // A game that had started by the time the week was put together never asks for lines.
     if (Date.parse(g.t) > Date.parse(w.polymarketAt)) assert.ok(w.bookTeams[g.h.ab], `${g.h.ab} needs the odds feed's team id`);

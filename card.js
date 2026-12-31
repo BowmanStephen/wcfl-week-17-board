@@ -13,6 +13,8 @@ const mine = () => D.games.filter(g => myPick(g));
 const samePick = (a, b) => JSON.stringify(a) == JSON.stringify(b);
 const contestNumber = (g, s) => Rules.numberFor(sideOf(g, s), g.cs);
 // The number a side is judged on: yours if you picked it, and Splash's if you didn't.
+// True while a game has no Splash number. Its `cs` is then the market's, and has no edge to show.
+const noSplash = g => g.from == 'market';
 const numberOn = (g, s) => { const p = myPick(g); return p?.side == s ? p.number : contestNumber(g, s) };
 
 const usedWithout = g => mine().filter(x => x != g).reduce((n, x) => n + (myPick(x).units || 0), 0);

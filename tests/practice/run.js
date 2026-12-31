@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const moments = require('./moments.js');
-const { go } = require('../serve.js');
+const { go, WEEKS } = require('../serve.js');
 
 const root = path.join(__dirname, '../..');
 const out = path.join(__dirname, 'shots');
@@ -20,7 +20,7 @@ function boardFile(url) {
   const name = url.pathname == '/' ? 'index.html' : url.pathname.slice(1);
   const file = path.join(root, name);
   if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) return null;
-  let body = fs.readFileSync(file);
+  let body = file.endsWith(path.join('weeks', 'index.json')) ? WEEKS : fs.readFileSync(file);
   if (swap && name == 'index.html') {
     const was = 'a:+m[1],h:+m[2]';
     if (!body.includes(was)) throw Error('--swap no longer finds where the board reads a score');

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="WCFL: contest lines against the market and Polymarket, model projections, injuries, weather and a ten-unit card."><title>WCFL board</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icon-180.png">
-<meta property="og:type" content="website"><meta property="og:title" content="WCFL Week 17 board"><meta property="og:description" content="Contest spreads against the sportsbooks, the exchanges and the models."><meta property="og:url" content="https://bowmanstephen.github.io/wcfl-week-17-board/"><meta property="og:image" content="https://bowmanstephen.github.io/wcfl-week-17-board/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WCFL Week 16 board, above ten units drawn as tiles"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="WCFL Week 17 board"><meta property="og:description" content="Contest spreads against the sportsbooks, the exchanges and the models."><meta property="og:url" content="https://bowmanstephen.github.io/wcfl-week-17-board/"><meta property="og:image" content="https://bowmanstephen.github.io/wcfl-week-17-board/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WCFL Week 17 board, above ten units drawn as tiles"><meta name="twitter:card" content="summary_large_image">
 <style>
 /* Type: Mona Sans, SIL Open Font License 1.1, see fonts/OFL.txt */
 @font-face{font-family:Mona;src:url(fonts/mona-sans-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
@@ -385,8 +385,8 @@ if(g.pub){const home=t==g.h.ab;h+=row('Public','Untested',`${home?g.pub.t:100-g.
 const edge=(g,t,m)=>(t==g.h.ab?1:-1)*(m+g.cs),fpiEdge=(g,t)=>g.fpi[2]==t?g.fpi[3]:g.fpi[2]=='Push'?0:-g.fpi[3];
 function pmKey(g,t){for(const k of[3,7])for(const s of[1,-1]){const a=rung(g,s*k-.5),b=rung(g,s*k+.5);if(a&&b){const d=(b[1]-a[1])/10;return `<p>A final margin of exactly ${k} matters here. Going from ${sg(t==g.h.ab?a[0]:-a[0])} to ${sg(t==g.h.ab?b[0]:-b[0])} moves ${t}'s chance to cover by ${d.toFixed(1)} points.</p>`}}return''}
 const live=g=>fresh(N.pmAt)&&!shutAt(g),preKx=(g,t,n=g.cs)=>flip(g,t,kxHome(g,pre(g).kx,n));
-const against=g=>{const p=myPick(g);return!!p&&p.side!=leanOf(g)};
-const whose=g=>myPick(g)?'your pick':"the board's lean";
+const against=g=>{const p=myPick(g);return!!p&&!noSplash(g)&&p.side!=leanOf(g)};
+const whose=g=>myPick(g)?'your pick':noSplash(g)?'at the market number':"the board's lean";
 function pmPanel(g){const m=M.g[g.id],t=focusTeam(g),nm=team(g,t).nm,v=series(g).map(x=>winOf(g,t,x[1])),mv=pmMove(g,t)*100,d=pmDollars(g),key=pmKey(g,t);
 return `<div class="pm" style="${tone(t)}"><p class="mu">Shown for ${E(nm)} ${line(g,t)}, ${whose(g)}. ${live(g)?'Prices are live.':`Prices are from ${pre(g).pmAt?at(pre(g).pmAt):m.k?'kickoff':stampET(M.stamp)+' ET'}.`}</p>
 <div><h3>Chance to win, past week</h3><p class="mu" data-rd="${g.id}">${E(nm)} ${Math.abs(mv)<.05?'is unchanged at':(mv>0?'rose':'fell')+' from '+pc(v[0])+' to'} ${pc(v.at(-1))}. High ${pc(Math.max(...v))}, low ${pc(Math.min(...v))}.</p>${pmChart(g,t)}</div>
@@ -423,15 +423,16 @@ document.addEventListener('error',e=>{const d=e.target.closest?.('.disc');if(d)l
 const lane=(n,x)=>Parts.gap({label:n,points:x});
 // The sentence a game opens with: how the contest number compares with the market's.
 const gapWords=x=>{const n=Math.abs(x);return n<.05?'Same number as the market':`${n==.5?'Half a point':n==1?'1 point':n+' points'} ${x>0?'better':'worse'} than the market`};
-function gapLine(g){const t=focusTeam(g),num=numberOn(g,t),x=num-(t==g.h.ab?g.mk:-g.mk);
-return `<p class="gap"><b>${gapWords(x)}</b> <span class="mu">${E(team(g,t).nm)} ${sg(num)}, market ${sg(t==g.h.ab?g.mk:-g.mk)}${num==contestNumber(g,t)?'':`. Splash has moved to ${line(g,t)}, and the chances here use that`}</span></p>`}
+function gapLine(g){const t=focusTeam(g),num=numberOn(g,t),x=num-(t==g.h.ab?g.mk:-g.mk),mkt=sg(t==g.h.ab?g.mk:-g.mk);
+if(noSplash(g)&&!myPick(g))return `<p class="gap"><b>No Splash number yet</b> <span class="mu">${E(team(g,t).nm)} ${sg(num)} is the market from ${stampET(D.stamp)} ET, and the chances here use it.${mkt==sg(num)?'':` The market is ${mkt} now.`}</span></p>`;
+return `<p class="gap"><b>${gapWords(x)}</b> <span class="mu">${E(team(g,t).nm)} ${sg(num)}, market ${sg(t==g.h.ab?g.mk:-g.mk)}${num==contestNumber(g,t)?'':noSplash(g)?`. The board has no Splash number here, so the chances use ${line(g,t)}`:`. Splash has moved to ${line(g,t)}, and the chances here use that`}</span></p>`}
 const lanes=(g,L)=>L.map(x=>lane(...x)).join('')+'<div class="lane lx" aria-hidden="true"><span></span><div class="tr"><span>Worse</span><span>Your number</span><span>Better</span></div><span>points</span></div>';
 const modelLanes=g=>{const t=focusTeam(g);return `<div class="ml" style="${tone(t)}"><p class="mu">${E(team(g,t).nm)} ${line(g,t)} against the models. They had no edge in testing.</p>${lanes(g,[['Models',edge(g,t,g.mod.avg)],['Top five',edge(g,t,g.mod.top)],['FPI',fpiEdge(g,t)]])}</div>`};
 // What the sportsbooks and both exchanges give a side to cover your number, each with when it's from.
 const prices=(g,t)=>[['Sportsbooks',bookCover(g,t),bookAt(g)],['Polymarket',pmCover(g,t),pmAge(g)],['Kalshi',preKx(g,t),kxAge(g)]].filter(x=>x[0]!='Kalshi'||x[1]!=null).map(([source,chance,age])=>Parts.price({source,chance,age})).join('');
 function read(g){const t=focusTeam(g);
 return `<div style="${tone(t)}"><div class="cov"><h3>${E(team(g,t).nm)} ${line(g,t)} to cover</h3>${prices(g,t)}</div>
-${against(g)?`<p class="mu sm" style="margin:-4px 0 12px">You're against the board. It leans ${E(team(g,leanOf(g)).nm)} ${line(g,leanOf(g))}, ${pc(bookCover(g,leanOf(g)))} to cover at the books.</p>`:''}${lanes(g,[['Market',edge(g,t,-g.mk)]])}</div>`}
+${against(g)?`<p class="mu sm" style="margin:-4px 0 12px">You're against the board. It leans ${E(team(g,leanOf(g)).nm)} ${line(g,leanOf(g))}, ${pc(bookCover(g,leanOf(g)))} to cover at the books.</p>`:''}${noSplash(g)?'':lanes(g,[['Market',edge(g,t,-g.mk)]])}</div>`}
 // A game under way or finished: score, whether the side is covering, and what both exchanges say now.
 // What both exchanges say a side's chance to cover is right now. `n` is the number, for the home side.
 function coverNow(g,t,n){const L=[['Polymarket',fresh(N.pmAt)?nowCover(g,t,n):null],['Kalshi',RELAY&&fresh(N.kxAt)?kxCover(g,t,n):null]].filter(x=>x[1]!=null);
@@ -443,7 +444,7 @@ const openGames=new Set,openProof=new Set,when2=t=>t&&', '+t;
 const points=n=>n==.5?'half a point':n==1?'1 point':n+' points';
 // The side your number favors and by how much. A line more than a day old, or a game that has started, has no edge.
 const lineTime=g=>g.bt||Date.parse(D.stamp),old=g=>Date.now()-lineTime(g)>864e5;
-const edgeOf=g=>{const x=g.cs-g.mk;return shutAt(g)||old(g)?{t:focusTeam(g),x:0}:{t:x<0?g.a.ab:g.h.ab,x:Math.abs(x)}};
+const edgeOf=g=>{const x=g.cs-g.mk;return shutAt(g)||old(g)||noSplash(g)?{t:focusTeam(g),x:0}:{t:x<0?g.a.ab:g.h.ab,x:Math.abs(x)}};
 // What moves of this size did in the What works test, by league.
 const MOVED={NFL:[['1 to 2.5 points','1023-827','55.3%'],['3 points or more','377-244','60.7%']],CFB:[['1 to 2.5 points','3218-2715','54.2%'],['3 points or more','1236-884','58.3%']]};
 const LANDS={NFL:{3:'9.0%',7:'6.7%'},CFB:{3:'7.2%',7:'7.3%'}};
@@ -467,11 +468,11 @@ const bySpot=(a,b)=>{const x=spot(a).at,y=spot(b).at,i=x.findIndex((v,i)=>v!=y[i
 const noteTime=g=>Date.parse(g.at||D.stamp);
 function card(g){const w=wx(g),shut=shutAt(g),pk=myPick(g)?.side,m=M.g[g.id],now=shut&&fresh(N.pmAt)?nowWin(g,g.a.ab):null,mine=entry(g),st=shut&&standing(g,focusTeam(g),mine?.number),off=g.off&&OFF[g.off],pw=now??winNow(g,g.a.ab);
 const num=t=>mine?.side==t?sg(mine.number):line(g,t); // yours is the number you took
-const side=(t,o)=>`<button class="side" style="${tone(t.ab,o)}" data-g="${g.id}" data-s="${t.ab}" aria-pressed="${pk==t.ab}" ${shut?'disabled':''} aria-label="${E(t.nm)} ${num(t.ab)} ${E(where(g,t.ab))}${leanOf(g)==t.ab?", the board's lean":''}">${disc(t)}<span class="nm"><span class="fu">${E(t.nm)}</span><span class="ab" aria-hidden="true">${t.ab}</span><small>${t.su}, ATS ${t.all.replace(/-0$/,'')}</small></span><span class="wide">${num(t.ab)}</span></button>`;
+const side=(t,o)=>`<button class="side" style="${tone(t.ab,o)}" data-g="${g.id}" data-s="${t.ab}" aria-pressed="${pk==t.ab}" ${shut?'disabled':''} aria-label="${E(t.nm)} ${num(t.ab)} ${E(where(g,t.ab))}${leanOf(g)==t.ab&&!noSplash(g)?", the board's lean":''}">${disc(t)}<span class="nm"><span class="fu">${E(t.nm)}</span><span class="ab" aria-hidden="true">${t.ab}</span><small>${t.su}, ATS ${t.all.replace(/-0$/,'')}</small></span><span class="wide">${num(t.ab)}</span></button>`;
 const split=`<div class="split"><p><b class="v">${g.a.ab} ${pc(pw)}</b><span class="mu">${shut&&now==null?'To win, before kickoff':'To win'+(!shut&&pmAge(g)?', '+pmAge(g):'')}</span><b class="v">${pc(1-pw)} ${g.h.ab}</b></p><div class="bar" aria-hidden="true"><i style="${tone(g.a.ab,g.h.ab)};flex:${pw}"></i><i style="${tone(g.h.ab)};flex:${1-pw}"></i></div></div>`;
 const ms=focusTeam(g),p=pub(g).replace('<br>',', '),meta=`<div class="meta"><span>Market <b>${ms} ${sg(ms==g.h.ab?g.mk:-g.mk)}</b>, ${bookAt(g)||'live'}${g.rng[0]!=g.rng[1]?`, books ${(ms==g.h.ab?g.rng:[-g.rng[1],-g.rng[0]]).map(sg).join(' to ')}`:''}</span><span>Public <b>${p}</b></span><span>Weather <b class="${w[1]?'warn':''}">${w[0]}</b></span><span>Note, public and weather from ${stampET(noteTime(g))}</span></div>`;
 const cp=g.card?`Lean: ${leanOf(g)} ${line(g,leanOf(g))}, ${g.card.u} unit${g.card.u>1?'s':''}`:'';
-const ft=focusTeam(g),on=openGames.has(g.id),e=f=='best'?edgeOf(g):null,who=pk?'Your ':'Lean ';
+const ft=focusTeam(g),on=openGames.has(g.id),e=f=='best'?edgeOf(g):null,who=pk?'Your ':noSplash(g)?'':'Lean ';
 const left=shut?off?`<b>${off}</b>`:st?`<b class="v">${clock(st)}</b>${pk?'':` <span class="v">${st.a}\u2011${st.h}</span>`}`:`<b>${tm(g.t)}</b> closed`:`<b>${f=='best'?short(g.t):tm(g.t).replace(' ET','')}</b>`;
 const done=f!='best'&&spot(g).p==2,line1=done&&!on; // a finished game is one line until you open it
 const right=off&&!(pk&&!line1)?`${pk?`${who}${ft} ${mine?sg(mine.number):line(g,ft)} `:''}<b>${off}</b>`:shut&&pk&&!line1?'Your pick':shut?st?st.state=='old'?`<b>${st.word}</b>`:`${who}${line1?`${ft} ${mine?sg(mine.number):line(g,ft)} <b>${ENDED[st.state]}</b>`:`${ft} <b>${st.word}</b>`}`:line1?'No score':'':e?.x>0?`<b>${e.t} ${points(e.x)}</b> of edge`:`${who}${ft} <b>${pc(bookCover(g,ft))}</b>${against(g)?`, board leans ${leanOf(g)}`:' to cover'}<span class="age">${when2(bookAt(g))}</span>`;
@@ -486,7 +487,7 @@ ${shut?'':`<p class="note">${E(g.note)}</p>${meta}`}${gameNews(g)}${shut?`<detai
 <dt>Injuries</dt><dd>${E(g.inj)}</dd>
 <dt>DraftKings</dt><dd>${g.a.ab} ${sg(-g.ms)} (${ml(g.ao)}), ${g.h.ab} ${sg(g.ms)} (${ml(g.ho)}). Total ${g.tot}. Moneyline ${g.a.ab} ${ml(g.aml)}, ${g.h.ab} ${ml(g.hml)}. ${g.open?`First posted at ${g.h.ab} ${g.open}.`:''}</dd>
 <dt>Models</dt><dd>Average ${by(g,g.mod.avg)}, top five ${by(g,g.mod.top)}. ${g.mod.tv.map(x=>x[0]+': '+by(g,x[1])).join('. ')}.${g.mod.nf!=null?` nfelo: ${by(g,g.mod.nf)}.`:''} The full group typically differs by ${g.mod.sd} points.</dd>
-<dt>FPI</dt><dd>${g.fpi[0]} by ${g.fpi[1]}, so ${g.fpi[2]} against your number by ${g.fpi[3]}</dd>
+<dt>FPI</dt><dd>${g.fpi[0]} by ${g.fpi[1]}, so ${g.fpi[2]} against ${noSplash(g)&&!myPick(g)?'the market':'your number'} by ${g.fpi[3]}</dd>
 <dt>ESPN writers</dt><dd>${g.picks.map(p=>`${p.w}: ${p.s} (${p.p})`).join('<br>')||'None listed'}</dd>
 ${[g.a,g.h].map(t=>`<dt>${E(t.nm)}</dt><dd>ATS last five ${t.l5.replace(/-0$/,'')}. Average ${Math.abs(t.avg)} ${t.avg>=0?'better':'worse'} than the spread.<br>${last(t)}</dd>`).join('')}
 ${g.wx?`<dt>Forecast</dt><dd>${E(g.ven)}, ${E(g.city)}. Open-Meteo: ${g.wx.t}°F, feels ${g.wx.fl}°, wind ${g.wx.w}, gusts ${g.wx.g}, ${g.wx.pp}% rain. ESPN: ${g.ew.t}°F, gusts ${g.ew.g}, ${g.ew.p}% rain.</dd>`:`<dt>Venue</dt><dd>${E(g.ven)}, ${E(g.city)}</dd>`}</dl></details></div></article>`}
@@ -500,7 +501,7 @@ const resultMark=(g,s)=>Parts.result(s?{state:s.state,word:s.end&&!g.off?ENDED[s
 // The board's own record, on its leans. Yours is on My picks.
 const boardRecord=()=>Rules.record(D.games.filter(g=>g.card).map(g=>({state:standing(g,leanOf(g))?.state,units:g.card.u})));
 function leans(){const L=D.games.filter(g=>g.card).sort((a,b)=>+shutAt(a)-+shutAt(b)||Date.parse(a.t)-Date.parse(b.t)),r=boardRecord();
-return `<p class="mu">Sides the board likes. They aren't your picks unless you take them.${r.won+r.lost+r.push?` So far the board is <b class="nw">${wlp(r)}</b>.`:''}</p>${take()}<ul class="sl lean">${L.map(leanLine).join('')}</ul>`}
+return `<p class="mu">Sides the board likes. They aren't your picks unless you take them.${L.length?'':' There are none yet. They need Splash numbers to compare with the market.'}${r.won+r.lost+r.push?` So far the board is <b class="nw">${wlp(r)}</b>.`:''}</p>${take()}<ul class="sl lean">${L.map(leanLine).join('')}</ul>`}
 function leanLine(g){const t=leanOf(g),s=shutAt(g)&&standing(g,t),p=myPick(g),score=s&&!g.off;
 const note=[score?`${g.a.ab} ${s.a}, ${g.h.ab} ${s.h}${s.end?'':`, ${clock(s)}`}`:`${where(g,t)}, ${shutAt(g)&&!g.off?'started, no score yet':short(g.t)}`,shutAt(g)?'':`${pc(bookCover(g,t))} to cover`,booksTurned(g)&&`books like ${booksTurned(g)} now`,p&&(p.side==t?'your pick too':`you have ${p.side}`)].filter(Boolean).join(', ');
 return `<li class="li" data-d="l${g.id}" style="${tone(t)}"><button class="who2" data-jump="${g.id}">${disc(team(g,t))}<span class="tx"><b>${E(team(g,t).nm)} <span class="wide">${line(g,t)}</span></b><small>${E(note)}</small>${s?resultMark(g,s):''}</span><b class="un">${Parts.count(g.card.u)}</b></button></li>`}
@@ -623,7 +624,7 @@ let shown;
 let edgesHad=new Map; // each game Edges showed last, and its edge then
 function edges(){if(shown!='best')edgesHad=new Map;const had=edgesHad,x=g=>shutAt(g)?had.get(g.id):edgeOf(g).x;
 const L=D.games.filter(g=>!shutAt(g)||had.has(g.id)&&openGames.has(g.id)).sort((a,b)=>x(b)-x(a)||Date.parse(a.t)-Date.parse(b.t));edgesHad=new Map(L.map(g=>[g.id,x(g)]));return L}
-function edgeNote(L){const o=L.filter(old).length;return L.length?`<p class="mu">Your contest number against the market, biggest gap first.${o?` ${o==L.length?'Every line is':o==1?'1 game has a line':o+' games have lines'} more than a day old, so ${o==1&&L.length>1?'it doesn\'t':'they don\'t'} count as an edge.`:''}${o==L.length||L.some(g=>edgeOf(g).x)?'':' Nothing is off the market right now.'}</p>`:'<p class="mu">Every game has closed.</p>'}
+function edgeNote(L){if(L.length&&L.every(noSplash))return'<p class="mu">An edge is your Splash number against the market. None of these games has a Splash number yet.</p>';const o=L.filter(old).length;return L.length?`<p class="mu">Your contest number against the market, biggest gap first.${o?` ${o==L.length?'Every line is':o==1?'1 game has a line':o+' games have lines'} more than a day old, so ${o==1&&L.length>1?'it doesn\'t':'they don\'t'} count as an edge.`:''}${o==L.length||L.some(g=>edgeOf(g).x)?'':' Nothing is off the market right now.'}</p>`:'<p class="mu">Every game has closed.</p>'}
 // A saved pick is two keys: pick:<game> is the team, as it always was, and more:<game> is everything else about it:
 // {side, units, reason, number, at}. number is the side's spread when you picked it.
 // Won and lost are worked out from these and the score, never saved.
@@ -656,6 +657,9 @@ let drawn=0; // so a laptop waking up redraws old scores before it waits on the 
 // Live opens with your figures. With nothing on, it says when the next kickoff is.
 function liveTop(L){const n=D.games.filter(g=>!shutAt(g)).sort((a,b)=>Date.parse(a.t)-Date.parse(b.t))[0];
 return (N.scMiss>1&&D.games.some(g=>phase(g)==0)?`<p class="al" data-d="noscores" role="status"><b>Scores aren't coming in.</b> Nothing since ${at(N.scAt)}. This keeps trying.</p>`:'')+(L.some(g=>spot(g).p==0)?'':`<p class="mu">${n?`Nothing is playing. ${E(n.a.nm)} at ${E(n.h.nm)} is next, ${stampET(n.t)} ET.`:'Every game is over.'}</p>`)}
+// Which games show Splash's number, and which only have the market's until Splash's is known.
+function splashNote(){const none=D.games.filter(noSplash).length;
+return (none==D.games.length?'':`Splash numbers are from ${E(WEEK.splashAt)} and don't update here. `)+(none?`${none==D.games.length?'No game has a':none==1?'1 game has no':`${none} games have no`} Splash number yet, so ${none==1?'it shows':'they show'} the market from ${stampET(D.stamp)} ET. When you take one, set your number to the one on Splash.`:'')}
 function draw(){drawn=Date.now();
 const here=placeOf(f),sub=here[0]=='card'?[]:views(here);
 put('#nav',PLACES.map(p=>`<button data-place="${p[0]}" ${p==here?'aria-current="page"':''}>${p[1]}</button>`).join(''));
@@ -663,7 +667,7 @@ put('#sub',sub.length<2?'':sub.map(v=>{const t=T.find(t=>t[0]==v);return `<butto
 if(shown!=f)spots.clear();const L=['card','watch','lean'].includes(f)?[]:f=='best'?edges():D.games.filter(T.find(t=>t[0]==f)[2]).sort(bySpot);
 const yours=L.some(g=>spot(g).mine),group=g=>{const x=spot(g);return x.p==1?dy(g.t):x.p==2?'Finished':x.mine?'Your picks, playing now':yours?'Other live games':'Playing now'};
 let d='',h=f=='card'?myPicks():f=='watch'?watching():f=='lean'?leans():f=='live'?liveTop(L):f=='best'?edgeNote(L.filter(g=>!shutAt(g))):'';for(const g of L){const k=f!='best'?group(g):edgesHad.get(g.id)?'Your number beats the market':'No edge';if(k!=d){h+=`<h2>${k}</h2>`;d=k}h+=card(g)}
-if(L.length&&here[0]=='find')h+=`<p class="mu sm" style="margin-top:14px">Splash numbers are from ${E(WEEK.splashAt)} and don't update here.</p>`;
+if(L.length&&here[0]=='find')h+=`<p class="mu sm" style="margin-top:14px">${splashNote()}</p>`;
 h=f=='review'?review():f=='how'?$('#how').innerHTML.replace('<div id="mv"></div>',`<div id="mv">${moves()}</div>`):f=='pm'?pmTable():h;
 const l=$('#list');if(shown!=f){const open=new Set([...l.querySelectorAll('details[open]')].map(d=>d.dataset.d));l.classList.remove('in');l.innerHTML=h;l.querySelectorAll('details').forEach(d=>d.open=open.has(d.dataset.d));if(shown)void l.offsetWidth;l.classList.add('in');shown=f}else steady(()=>put('#list',h));
 $('#nosave').textContent=pi.state.ok?'':"This browser isn't saving your picks. Write them down before you close the page.";

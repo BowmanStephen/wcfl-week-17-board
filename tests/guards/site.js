@@ -3,6 +3,8 @@
 // so a guard keeps working when the code behind the page is rewritten.
 const fs = require('node:fs'), path = require('node:path');
 
+const { WEEKS } = require('../serve.js');
+
 const HOST = 'http://board.test';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 const TIMES = {
@@ -67,7 +69,7 @@ async function open(browser, { root = path.join(__dirname, '../..'), time = TIME
       if (url.origin == HOST) {
         const name = url.pathname.slice(1) || 'index.html', file = path.join(root, name);
         if (!fs.existsSync(file)) return await route.fulfill({ status: 404 });
-        const body = fs.readFileSync(file);
+        const body = name == 'weeks/index.json' ? WEEKS : fs.readFileSync(file);
         return await route.fulfill({ body: swap && /\.(html|js|json)$/.test(name) ? swap(name, body.toString()) : body, contentType: TYPES[path.extname(name)] });
       }
       feed.asked.add(url.hostname);

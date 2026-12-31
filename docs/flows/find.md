@@ -13,6 +13,7 @@ Games has eight filters: All, NFL, College, Live, Edges, Leans, Markets and What
 | Edges, with some | Games where your number beats the market, biggest gap first, then the rest | Open one, or take a side | A line moves, a game kicks off, or lines get a day old |
 | Edges, none | "Nothing is off the market right now" | Look at All | A line moves |
 | Edges, old lines | How many games have lines more than a day old, and that they don't count | Wait for fresh lines | The sportsbook feed answers |
+| Edges, no Splash numbers | That an edge needs a Splash number, and none of these games has one yet | Go to All | Splash's numbers are put in the week file |
 | Edges, closed | "Every game has closed" | Go to All | Next week |
 | Markets | Polymarket against Kalshi for each open game, with four ways to sort | Open a game's prices | Kickoffs take games out |
 | Markets, closed | "Every game has closed" | Go to All | Next week |
@@ -28,6 +29,7 @@ All, NFL and College show the same list, narrowed. Playing comes first, then upc
 |---|---|---|
 | The board's lean | "Lean", the side and its chance to cover | Your side, or closed at kickoff |
 | A lean the books turned on | The same side at its worse chance, and "books like" the other side in Leans and once the game is open | The same as any lean |
+| No Splash number yet | "No Splash number yet", the market's number and when it's from. No lean and no edge | Your side at the market's number, which you set to Splash's, or closed at kickoff |
 | Your side, with the board | "Your" and the side | Lean if you remove it, against the board if you switch, closed at kickoff |
 | Your side, against the board | Your side, and "board leans" the other | The same |
 | Your number, frozen | The number you took it at, and where Splash is now if it moved | Closed at kickoff |
