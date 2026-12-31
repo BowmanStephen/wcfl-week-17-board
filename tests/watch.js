@@ -98,6 +98,8 @@ const summary = { header: { competitions: [{ competitors: [{ team: { id: '29', a
       const back = await board(); ok('a live price has no time', !/\d:\d\d/.test((await back.page.locator(`${row('CAR')} .wc p`).allInnerTexts()).slice(0, 3).join())); await back.close();
       const c = await board({ seen: '{"base":7,"last":{"at":"x"}}' }); ok('a damaged save is ignored', /since Thu 5:29 PM/.test(await c.text('.chg')), await c.text('.chg')); await c.close();
       const d = await board({ now: Date.parse('2026-12-30T01:00:00Z') }); await go(d.page, 'watch'); ok('after the last kickoff it says so', /Every game has kicked off/.test(await d.text('#list')), await d.text('#list')); await d.close();
+      const own = await board({ save: { ['pick:' + id('CAR')]: 'CAR', ['more:' + id('CAR')]: { side: 'CAR', units: 1, reason: '', number: -3.5, at: 1 } } }), cover = await own.text(`${row('CAR')} .wc`);
+      ok('a number you changed is the one priced, with a dash where nobody prices it', /– Books/.test(cover) && /43\.5% Polymarket/.test(cover) && /– Kalshi/.test(cover), cover); await own.close();
       const e = await board({ save: { ['pick:' + id('CAR')]: 'PIT' } }); ok('your own pick beats the lean', /Steelers .*Sun 1 PM \+2\.5/.test(await e.text(row('CAR'))), await e.text(row('CAR'))); await e.close();
     })(),
     (async () => {

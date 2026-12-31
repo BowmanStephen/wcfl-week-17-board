@@ -16,6 +16,14 @@ test('a pick removed on either device stays removed', () => {
   assert.deepEqual(merge(base, base, week({ 'pick:2': 'KC' })), week({ 'pick:2': 'KC' }));
 });
 
+test("a pick's side and its details always come from the same device", () => {
+  const save = (side, units) => ({ 'pick:1': side, 'more:1': { side, units } }), base = week(save('CAR', 1));
+  assert.deepEqual(merge(base, week(save('CAR', 3)), week(save('PIT', 1))), week(save('CAR', 3)));
+  assert.deepEqual(merge(base, week({}), week(save('CAR', 3))), week({}));
+  assert.deepEqual(merge(base, base, week(save('PIT', 2))), week(save('PIT', 2)));
+  assert.deepEqual(merge(null, week(save('CAR', 3)), week({ 'pick:1': 'PIT' })), week({ 'pick:1': 'PIT' }));
+});
+
 test('a week this device has lost or never opened is left alone', () => {
   const base = { 16: { 'pick:1': 'CAR' }, 17: { 'pick:9': 'SF' } };
   assert.deepEqual(merge(base, {}, base), base);

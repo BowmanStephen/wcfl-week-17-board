@@ -564,8 +564,8 @@ const totals=(games,d,live)=>{const L=entries(games,d,live).filter(x=>x.stage=='
 const card=games.filter(g=>g.card&&!g.off).map(g=>{const s=shutAt(g)&&(live[g.id]?.end?live[g.id]:finalOf(d,g)),side=sideOf(g,leanOf(g));return{units:g.card.u,state:s?Rules.grade({side,number:Rules.numberFor(side,g.cs)},{home:s.h,away:s.a,final:true}).state:null}});
 return{L,you:L.map(x=>({state:x.state,units:x.p.units})),card,judged:J.length,good:J.filter(x=>x.good).length}};
 async function loadPast(){pastBad=false;if(!splash){splash=saved('splash-'+WEEK.season);splash.watch(d=>before=d)}try{const L=[];for(const id of WEEKS.filter(i=>i!=WEEK.id)){const w=await file(`weeks/${id}.json`);if(w.season==WEEK.season)L.push({id,w,state:saved(id),d:{}})}
-for(const x of L){x.state.watch(d=>x.d=d);const need=x.w.games.filter(g=>shutAt(g)&&!g.off&&(g.card||readPick(x.d,g))&&!finalOf(x.d,g)),got={};if(!need.length)continue;
-// A score that can't be had leaves its game out of the sums, and the page says how many.
+for(const x of L){x.state.watch(d=>x.d=d);const need=x.w.games.filter(g=>shutAt(g)&&!g.off&&(g.card||readPick(x.d,g))),got={};if(!need.length)continue;
+// Saved scores are asked for again, in case one was corrected. If that fails the saved one stands, and a game with none is left out of the sums, and the page says how many.
 try{await askScores(need,x.w.markets,got)}catch{}keepFinals(x.w.games,x.d,g=>got[g.id],x.state)}past=L}catch{pastBad=true}draw()}
 const weeksNow=()=>[...oldWeeks(),...[...past.map(x=>({id:x.id,title:x.w.title,games:x.w.games,d:x.d,live:{}})),{id:WEEK.id,title:WEEK.title,games:D.games,d:P,live:N.sc}].sort((a,b)=>WEEKS.indexOf(a.id)-WEEKS.indexOf(b.id)).map(w=>({...w,t:totals(w.games,w.d,w.live)}))];
 const wlp=r=>`${r.won}-${r.lost}${r.push?'-'+r.push:''}`,units1=n=>`${n} unit${n==1?'':'s'}`;

@@ -6,6 +6,10 @@
 const Sync = (() => {
   const same = (a, b) => JSON.stringify(a) == JSON.stringify(b);
 
+  // A pick's side and its details (units, number, reason) are two keys that only make sense together, so they always move as one.
+  const units = (...saves) => [...new Set(saves.flatMap(Object.keys).map(k => k.replace(/^more:/, 'pick:')))].map(k => k.startsWith('pick:') ? [k, k.replace('pick:', 'more:')] : [k]);
+  const copy = (unit, from, to) => { for (const key of unit) if (from[key] === undefined) delete to[key]; else to[key] = from[key] };
+
   // Weeks of saved keys, as {"16": {"pick:1": "CAR"}}. A week that is missing from `mine` was never opened here or can't be read,
   // which is not the same as being emptied, so it is left as it is.
   // With no base yet, this device has just been linked: it adds what the file doesn't have and changes nothing else.
@@ -13,14 +17,13 @@ const Sync = (() => {
     const out = structuredClone(theirs);
     for (const [week, now] of Object.entries(mine)) {
       const was = base?.[week] || {};
-      for (const key of new Set([...Object.keys(was), ...Object.keys(now)])) {
-        if (same(was[key], now[key])) continue;
-        const there = theirs[week]?.[key];
-        if (!base && there !== undefined) continue;
+      for (const unit of units(was, now)) {
+        if (unit.every(key => same(was[key], now[key]))) continue;
+        const there = theirs[week] || {};
+        if (!base && unit.some(key => there[key] !== undefined)) continue;
         // Two kickoff prices for one game: the later look is the right one.
-        if (key.startsWith('kick:') && there?.at > now[key]?.at) continue;
-        if (now[key] === undefined) delete out[week]?.[key];
-        else (out[week] ??= {})[key] = now[key];
+        if (unit[0].startsWith('kick:') && there[unit[0]]?.at > now[unit[0]]?.at) continue;
+        copy(unit, now, out[week] ??= {});
       }
     }
     return out;
@@ -54,9 +57,9 @@ const Sync = (() => {
   function apply(sent, file) {
     for (const week of Object.keys(file)) {
       const had = sent[week] || {}, put = d => {
-        for (const key of new Set([...Object.keys(had), ...Object.keys(file[week])])) {
-          if (same(had[key], file[week][key]) || !same(d[key], had[key])) continue;
-          if (file[week][key] === undefined) delete d[key]; else d[key] = file[week][key];
+        for (const unit of units(had, file[week])) {
+          if (unit.every(key => same(had[key], file[week][key])) || !unit.every(key => same(d[key], had[key]))) continue;
+          copy(unit, file[week], d);
         }
       };
       if (stores[week]) { stores[week].change(put); continue }
