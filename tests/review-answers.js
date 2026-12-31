@@ -19,6 +19,11 @@ const ok = (name, right, got) => { if (!right) failed++; console.log(right ? 'ok
   const c = await review(two), box = c.page.locator('#ans'), q = () => c.text('label[for=ans]'), was = await q();
   await box.fill(''); await c.pass(200); await c.page.keyboard.type('Better number');
   ok('emptying the answer box keeps its question', await q() == was && JSON.parse(await c.raw())['answer:' + game('KC').id] == 'Better number', [was, await q()]);
+  // A score comes in while you're in the middle of a sentence.
+  await box.evaluate(e => e.setSelectionRange(7, 7)); const before = await c.text('main');
+  c.feed.scores = { ...scores, ATL: [31, 30, true] }; await c.pass(70e3); await c.page.keyboard.type('closing ');
+  const kept = [await box.inputValue(), await box.evaluate(e => [document.activeElement == e, e.selectionStart])];
+  ok('a score that changes the page leaves your words and your place in them', await c.text('main') != before && String(kept) == 'Better closing number,true,15', kept);
   await c.close();
 
   const d = await review(save({ CAR: [null, 'in'] })), all = await d.text('main');
