@@ -298,7 +298,8 @@ N.scAt||=Date.now();try{await askScores(L,X,N.sc);N.scAt=Date.now();N.scMiss=0}c
 async function askScores(L,X,sc){const r=await get('https://gamma-api.polymarket.com/events/keyset?include_markets=false&limit=50&'+L.map(g=>'slug='+X[g.id].s).join('&'));
 for(const e of r.events||[]){const g=L.find(g=>X[g.id].s==e.slug),m=/^(\d+)-(\d+)$/.exec(e.score||'');if(g&&m&&(e.live||e.ended))sc[g.id]={a:+m[1],h:+m[2],p:e.period||'',c:e.elapsed||'',end:!!e.ended,at:Date.now()}}}
 const onKalshi=()=>D.games.some(g=>X[g.id].k);
-async function pollKx(){if(!RELAY||!onKalshi())return;const r=await get(RELAY+'?week='+WEEK.id);N.kx={...N.kx,...r.m};N.kxAt=Date.parse(r.t)}
+// Each answer replaces the last one, so a price it leaves out is gone, never an old one marked as new.
+async function pollKx(){if(!RELAY||!onKalshi())return;const r=await get(RELAY+'?week='+WEEK.id);N.kx={...r.m};N.kxAt=Date.parse(r.t)}
 // Live sportsbook lines, from the feed behind Action Network's public scoreboard. It covers six books for both leagues, needs no key
 // and answers a web page directly. It isn't a published API, so if it stops answering the board keeps its last lines and shows their time.
 const BOOKS=[68,69,71,75,79,123]; // DraftKings, FanDuel, BetRivers, BetMGM, bet365, Caesars

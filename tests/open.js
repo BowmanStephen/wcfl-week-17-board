@@ -13,7 +13,7 @@ const final = (ab, away, home) => ({ ['final:' + id(ab)]: [away, home] });
 const kickoff = (ab, chance) => { const home = ab == game(ab).h.ab; return { ['kick:' + id(ab)]: { number: home ? number(ab) : -number(ab), home: home ? chance : 1 - chance, at: Date.parse(game(ab).t) - 30000 } } };
 const line = ab => `[data-d=s${id(ab)}]`;
 
-// Opens the board. `feeds.home` moves a home team's market line, `feeds.scores` is [away, home, period, clock] by away team, and `feeds.down` cuts everything.
+// Opens the board. `feeds.home` moves a home team's market line, `feeds.scores` is [away, home, period, clock] by away team, `feeds.kalshi` is Kalshi's prices by ticker, and `feeds.down` cuts everything.
 async function open(browser, { now, save = {}, feeds = {}, files = {}, width = 390, link = '', view, scale = 1 }) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce', deviceScaleFactor: scale });
   await serve(context, files);
@@ -31,6 +31,8 @@ async function open(browser, { now, save = {}, feeds = {}, files = {}, width = 3
     const n = feeds.home?.[g.h.ab] ?? g.mk, side = (side, value) => ({ side, value, odds: -110 });
     return { home_team_id: week.bookTeams[g.h.ab], start_time: g.t, markets: Object.fromEntries([68, 69, 71, 75, 79, 123].map(b => [b, { event: { spread: [side('home', n), side('away', -n)] } }])) };
   }) }));
+  // Kalshi answers only when a test gives it prices by ticker: `feeds.kalshi`.
+  if (feeds.kalshi) await feed('https://wcfl-kalshi-relay.vercel.app/api/kalshi*', () => ({ t: new Date(feeds.now()).toISOString(), m: feeds.kalshi }));
   await context.addInitScript(s => { if (!localStorage.getItem('set')) { localStorage.setItem('set', 1); localStorage.setItem('wcfl-week-16', s) } Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.copied = t } } }) }, JSON.stringify(save));
   const page = await context.newPage(), errors = [];
   page.setDefaultTimeout(5000);
