@@ -40,6 +40,17 @@ const TESTS = {
     ok('with the relay down, Kalshi says when it is from', /Kalshi, Thu \d+:\d\d PM/.test(one.key) && /Polymarket, live/.test(one.key), one.key);
   },
 
+  async leftOut(browser) {
+    // Kalshi prices every game, then an answer leaves the Panthers game out.
+    const x = week.markets[id('CAR')].k, all = Object.fromEntries(Object.values(week.markets).flatMap(m => m.k ? [m.k.w, ...m.k.c.map(c => c[1])] : []).map(t => [t, 0.5]));
+    let now = Date.parse(BEFORE);
+    const feeds = { kalshi: all, now: () => now }, b = await open(browser, { now: BEFORE, view: 'pm', save: entry('CAR', 2), feeds }), price = () => b.page.evaluate(i => kxHome(byId(i), N.kx, byId(i).cs), id('CAR'));
+    ok('Kalshi has a price for the game', await price() != null, await price());
+    feeds.kalshi = Object.fromEntries(Object.entries(all).filter(([t]) => t != x.w && !x.c.some(c => c[1] == t))); now += 15e3; await b.pass(15e3);
+    ok('an answer without the game leaves no old price marked as new', await b.page.evaluate(() => fresh(N.kxAt)) && await price() == null, await price());
+    ok('nothing broke', !b.errors.length, b.errors); await b.close();
+  },
+
   async off(browser) {
     const week16 = change => ({ 'weeks/16.json': JSON.stringify({ ...week, games: week.games.map(g => ({ ...g, ...change[g.id] })) }) });
     const scores = { CAR: [10, 7, 'HT'] }, sizes = { ...entry('CAR', 2), ...entry('KC', 1), ...final('SF', 20, 17) }, OVER = '2026-12-29T06:30:00Z';

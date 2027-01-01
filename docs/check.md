@@ -26,7 +26,7 @@ Then add it to `tests/replay/bugs.js` with the commits before and after the fix.
 
 `node tests/flows.js` reaches every state on the maps for My picks, Games, Live and Review, and fails if a map and the board disagree. When you add a state, add it to both.
 
-`node tests/gaps.js` checks what an open game does at kickoff, and what the board says when Kalshi or the scores are missing.
+`node tests/gaps.js` checks what an open game does at kickoff, and what the board says when Kalshi or the scores are missing, or Kalshi leaves a game out.
 
 ## 3. Three agents who didn't write the change
 
